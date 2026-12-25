@@ -32,14 +32,25 @@ resolve FIREBASE_PROJECT_ID pay2win-placeholder
 resolve FIREBASE_MESSAGING_SENDER_ID 000000000000
 resolve FIREBASE_AUTH_DOMAIN pay2win-placeholder.firebaseapp.com
 resolve FIREBASE_STORAGE_BUCKET pay2win-placeholder.appspot.com
-resolve FIREBASE_ANDROID_API_KEY placeholder
+resolve FIREBASE_ANDROID_API_KEY A-placeholder-that-is-not-a-real-key-00
 resolve FIREBASE_ANDROID_APP_ID 1:000000000000:android:0000000000000000
-resolve FIREBASE_IOS_API_KEY placeholder
+resolve FIREBASE_IOS_API_KEY A-placeholder-that-is-not-a-real-key-00
 resolve FIREBASE_IOS_APP_ID 1:000000000000:ios:0000000000000000
-resolve FIREBASE_WEB_API_KEY placeholder
+resolve FIREBASE_WEB_API_KEY A-placeholder-that-is-not-a-real-key-00
 resolve FIREBASE_WEB_APP_ID 1:000000000000:web:0000000000000000
 resolve ANDROID_PACKAGE_NAME com.guydangerousstudios.pay2win
 resolve IOS_BUNDLE_ID com.guydangerousstudios.pay2win
+
+# The Firebase SDK for iOS ends the app on launch when these look wrong, so
+# notice it here. The values themselves are not printed.
+if [[ ! $FIREBASE_IOS_API_KEY =~ ^A[A-Za-z0-9_-]{38}$ ]]; then
+  echo "error: FIREBASE_IOS_API_KEY is not an API key (39 characters, starts with A)" >&2
+  exit 1
+fi
+if [[ ! $FIREBASE_IOS_APP_ID =~ ^1:[0-9]+:ios:[0-9a-f]+$ ]]; then
+  echo "error: FIREBASE_IOS_APP_ID does not look like 1:<number>:ios:<hex>" >&2
+  exit 1
+fi
 
 if ((${#missing[@]})); then
   if [[ ${REQUIRE_FIREBASE_CONFIG:-false} == true ]]; then
