@@ -93,7 +93,7 @@ class AppTheme {
         ),
         hintStyle: TextStyles.hintText,
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: Colors.transparent,
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -129,7 +129,7 @@ class AppTheme {
         ),
         behavior: SnackBarBehavior.floating,
       ),
-      dialogTheme: DialogTheme(
+      dialogTheme: DialogThemeData(
         backgroundColor: AppColors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
@@ -143,7 +143,7 @@ class AppTheme {
           borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
         ),
       ),
-      tabBarTheme: const TabBarTheme(
+      tabBarTheme: const TabBarThemeData(
         labelColor: AppColors.black,
         unselectedLabelColor: AppColors.darkGrey,
         indicatorColor: AppColors.black,
@@ -242,7 +242,7 @@ class AppTheme {
         ),
         hintStyle: TextStyles.hintText.copyWith(color: AppColors.lightGrey),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: Colors.transparent,
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -278,7 +278,7 @@ class AppTheme {
         ),
         behavior: SnackBarBehavior.floating,
       ),
-      dialogTheme: DialogTheme(
+      dialogTheme: DialogThemeData(
         backgroundColor: AppColors.black,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
@@ -292,7 +292,7 @@ class AppTheme {
           borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
         ),
       ),
-      tabBarTheme: const TabBarTheme(
+      tabBarTheme: const TabBarThemeData(
         labelColor: AppColors.white,
         unselectedLabelColor: AppColors.lightGrey,
         indicatorColor: AppColors.white,
