@@ -5,7 +5,12 @@ import '../../../models/challenge_model.dart';
 import '../../../services/challenge_service.dart';
 
 class ChallengesProvider extends ChangeNotifier {
-  final ChallengeService _challengeService = ChallengeService();
+  ChallengesProvider({FirebaseFirestore? firestore})
+      : _firestore = firestore,
+        _challengeService = ChallengeService(firestore: firestore);
+
+  final FirebaseFirestore? _firestore;
+  final ChallengeService _challengeService;
   
   List<ChallengeModel> _challenges = [];
   ChallengeModel? _selectedChallenge;
@@ -232,7 +237,7 @@ class ChallengesProvider extends ChangeNotifier {
   
   // Setup real-time listener for challenges
   void _setupRealTimeListener(String duoId) {
-    FirebaseFirestore.instance
+    (_firestore ?? FirebaseFirestore.instance)
         .collection(AppConstants.collectionChallenges)
         .doc(duoId)
         .collection('items')

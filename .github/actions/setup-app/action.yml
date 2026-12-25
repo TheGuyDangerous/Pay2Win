@@ -1,0 +1,19 @@
+name: Set up the app
+description: Installs Flutter and the packages, and writes the git-ignored Firebase files.
+
+# Firebase values are read from the environment of the step that uses this
+# action. Without them the app gets placeholders, see tool/write_firebase_config.sh.
+runs:
+  using: composite
+  steps:
+    - uses: subosito/flutter-action@v2
+      with:
+        channel: stable
+        flutter-version: 3.44.8
+        cache: true
+    - name: Write Firebase configuration
+      shell: bash
+      run: tool/write_firebase_config.sh
+    - name: Install packages
+      shell: bash
+      run: flutter pub get

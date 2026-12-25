@@ -7,7 +7,10 @@ import '../../../services/auth_service.dart';
 import '../../../main.dart'; // Import for useMockData and GlobalProviderResets
 
 class AuthProvider extends ChangeNotifier {
-  final AuthService _authService = AuthService();
+  AuthProvider({AuthService? authService})
+      : _authService = authService ?? AuthService();
+
+  final AuthService _authService;
   
   UserModel? _user;
   bool _isLoading = false;

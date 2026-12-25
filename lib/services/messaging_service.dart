@@ -3,7 +3,14 @@ import '../core/constants/app_constants.dart';
 import '../models/message_model.dart';
 
 class MessagingService {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  MessagingService({FirebaseFirestore? firestore}) : _injectedFirestore = firestore;
+
+  final FirebaseFirestore? _injectedFirestore;
+
+  // Looked up on use, not on creation: in demo mode Firebase is not
+  // initialized and FirebaseFirestore.instance throws.
+  FirebaseFirestore get _firestore =>
+      _injectedFirestore ?? FirebaseFirestore.instance;
   
   // Get messages for a duo
   Future<List<MessageModel>> getMessages(String duoId) async {

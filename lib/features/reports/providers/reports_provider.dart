@@ -5,7 +5,10 @@ import '../../../services/expense_service.dart';
 import '../../../services/reports_service.dart';
 
 class ReportsProvider extends ChangeNotifier {
-  final ExpenseService _expenseService = ExpenseService();
+  ReportsProvider({ExpenseService? expenseService})
+      : _expenseService = expenseService ?? ExpenseService();
+
+  final ExpenseService _expenseService;
   final ReportsService _reportsService = ReportsService();
   
   Map<String, dynamic> _dailyComparison = {};

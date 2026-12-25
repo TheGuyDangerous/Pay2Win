@@ -22,7 +22,8 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
   @override
   void initState() {
     super.initState();
-    _loadExpenses();
+    // The provider notifies its listeners, which is not allowed during a build.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadExpenses());
   }
 
   Future<void> _loadExpenses() async {

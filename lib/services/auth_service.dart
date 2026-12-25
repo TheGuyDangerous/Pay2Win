@@ -8,8 +8,18 @@ import '../models/user_model.dart';
 import '../main.dart'; // Import for useMockData
 
 class AuthService {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  AuthService({FirebaseAuth? auth, FirebaseFirestore? firestore})
+      : _injectedAuth = auth,
+        _injectedFirestore = firestore;
+
+  final FirebaseAuth? _injectedAuth;
+  final FirebaseFirestore? _injectedFirestore;
+
+  // Looked up on use, not on creation: in demo mode Firebase is not
+  // initialized and the .instance getters throw.
+  FirebaseAuth get _auth => _injectedAuth ?? FirebaseAuth.instance;
+  FirebaseFirestore get _firestore =>
+      _injectedFirestore ?? FirebaseFirestore.instance;
   
   // Get current user
   User? get currentUser => _auth.currentUser;

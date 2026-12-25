@@ -72,7 +72,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     surface: AppColors.white,
                     onSurface: AppColors.black,
                   ),
-            dialogTheme: DialogTheme(
+            dialogTheme: DialogThemeData(
               backgroundColor: isDarkMode ? AppColors.black : AppColors.white,
             ),
           ),
@@ -111,7 +111,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     surface: AppColors.white,
                     onSurface: AppColors.black,
                   ),
-            dialogTheme: DialogTheme(
+            dialogTheme: DialogThemeData(
               backgroundColor: isDarkMode ? AppColors.black : AppColors.white,
             ),
           ),
