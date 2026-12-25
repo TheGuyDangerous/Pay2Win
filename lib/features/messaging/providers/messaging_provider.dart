@@ -7,8 +7,14 @@ import '../../../services/expense_service.dart';
 import '../../../models/expense_model.dart';
 
 class MessagingProvider extends ChangeNotifier {
-  final MessagingService _messagingService = MessagingService();
-  final ExpenseService _expenseService = ExpenseService();
+  MessagingProvider({FirebaseFirestore? firestore})
+      : _firestore = firestore,
+        _messagingService = MessagingService(firestore: firestore),
+        _expenseService = ExpenseService(firestore: firestore);
+
+  final FirebaseFirestore? _firestore;
+  final MessagingService _messagingService;
+  final ExpenseService _expenseService;
   
   List<MessageModel> _messages = [];
   bool _isLoading = false;
@@ -217,7 +223,7 @@ class MessagingProvider extends ChangeNotifier {
   
   // Setup real-time listener for messages
   void _setupRealTimeListener(String duoId) {
-    FirebaseFirestore.instance
+    (_firestore ?? FirebaseFirestore.instance)
         .collection(AppConstants.collectionMessages)
         .doc(duoId)
         .collection('items')

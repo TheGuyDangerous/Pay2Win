@@ -3,7 +3,14 @@ import '../core/constants/app_constants.dart';
 import '../models/challenge_model.dart';
 
 class ChallengeService {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  ChallengeService({FirebaseFirestore? firestore}) : _injectedFirestore = firestore;
+
+  final FirebaseFirestore? _injectedFirestore;
+
+  // Looked up on use, not on creation: in demo mode Firebase is not
+  // initialized and FirebaseFirestore.instance throws.
+  FirebaseFirestore get _firestore =>
+      _injectedFirestore ?? FirebaseFirestore.instance;
   
   // Get all challenges for a duo
   Future<List<ChallengeModel>> getChallenges(String duoId) async {

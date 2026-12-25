@@ -7,7 +7,14 @@ import '../main.dart'; // Import to access useMockData
 import 'package:flutter/foundation.dart';
 
 class ExpenseService {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  ExpenseService({FirebaseFirestore? firestore}) : _injectedFirestore = firestore;
+
+  final FirebaseFirestore? _injectedFirestore;
+
+  // Looked up on use, not on creation: in demo mode Firebase is not
+  // initialized and FirebaseFirestore.instance throws.
+  FirebaseFirestore get _firestore =>
+      _injectedFirestore ?? FirebaseFirestore.instance;
   
   // Get all expenses for a duo
   Future<List<ExpenseModel>> getExpenses(String duoId) async {

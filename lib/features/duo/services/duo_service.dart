@@ -7,7 +7,14 @@ import '../../../main.dart'; // Import to access useMockData
 import 'package:flutter/foundation.dart';
 
 class DuoService {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  DuoService({FirebaseFirestore? firestore}) : _injectedFirestore = firestore;
+
+  final FirebaseFirestore? _injectedFirestore;
+
+  // Looked up on use, not on creation: in demo mode Firebase is not
+  // initialized and FirebaseFirestore.instance throws.
+  FirebaseFirestore get _firestore =>
+      _injectedFirestore ?? FirebaseFirestore.instance;
   
   // Get duo by ID
   Future<DuoModel> getDuo(String duoId) async {

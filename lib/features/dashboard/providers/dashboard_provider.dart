@@ -9,9 +9,17 @@ import '../../../services/auth_service.dart';
 import '../../../main.dart'; // Import to access useMockData flag
 
 class DashboardProvider extends ChangeNotifier {
-  final DuoService _duoService = DuoService();
-  final ExpenseService _expenseService = ExpenseService();
-  final AuthService _authService = AuthService();
+  DashboardProvider({
+    DuoService? duoService,
+    ExpenseService? expenseService,
+    AuthService? authService,
+  })  : _duoService = duoService ?? DuoService(),
+        _expenseService = expenseService ?? ExpenseService(),
+        _authService = authService ?? AuthService();
+
+  final DuoService _duoService;
+  final ExpenseService _expenseService;
+  final AuthService _authService;
   
   DuoModel? _currentDuo;
   UserModel? _partner;

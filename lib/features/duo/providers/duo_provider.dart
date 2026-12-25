@@ -5,7 +5,10 @@ import '../models/duo_model.dart';
 import '../services/duo_service.dart';
 
 class DuoProvider extends ChangeNotifier {
-  final DuoService _duoService = DuoService();
+  DuoProvider({DuoService? duoService})
+      : _duoService = duoService ?? DuoService();
+
+  final DuoService _duoService;
   
   DuoModel? _currentDuo;
   bool _isLoading = false;

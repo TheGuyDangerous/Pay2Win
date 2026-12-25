@@ -3,7 +3,10 @@ import '../../../models/expense_model.dart';
 import '../../../services/expense_service.dart';
 
 class ExpenseProvider extends ChangeNotifier {
-  final ExpenseService _expenseService = ExpenseService();
+  ExpenseProvider({ExpenseService? expenseService})
+      : _expenseService = expenseService ?? ExpenseService();
+
+  final ExpenseService _expenseService;
   
   List<ExpenseModel> _expenses = [];
   ExpenseModel? _selectedExpense;

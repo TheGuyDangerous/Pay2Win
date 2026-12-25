@@ -6,7 +6,14 @@ import '../models/duo_model.dart';
 import '../models/user_model.dart';
 
 class DuoService {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  DuoService({FirebaseFirestore? firestore}) : _injectedFirestore = firestore;
+
+  final FirebaseFirestore? _injectedFirestore;
+
+  // Looked up on use, not on creation: in demo mode Firebase is not
+  // initialized and FirebaseFirestore.instance throws.
+  FirebaseFirestore get _firestore =>
+      _injectedFirestore ?? FirebaseFirestore.instance;
   
   // Get current duo for a user
   Future<DuoModel?> getCurrentDuo(String userId) async {
