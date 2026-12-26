@@ -66,7 +66,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Skip button
             Align(
               alignment: Alignment.topRight,
               child: TextButton(
@@ -81,7 +80,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
             
-            // Page view
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
@@ -97,7 +95,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
             
-            // Pagination indicator
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 24),
               child: Row(
@@ -109,7 +106,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
             
-            // Next/Get Started button
             Padding(
               padding: const EdgeInsets.only(
                 left: 24,
@@ -135,7 +131,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // Image
           Expanded(
             flex: 3,
             child: SvgPicture.asset(
@@ -177,7 +172,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
           
-          // Title
           Padding(
             padding: const EdgeInsets.only(bottom: 16),
             child: Text(
@@ -192,7 +186,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
           
-          // Description
           Padding(
             padding: const EdgeInsets.only(bottom: 32),
             child: Text(

@@ -1,10 +1,8 @@
 class AppConstants {
-  // App Information
   static const String appName = 'Pay2Win';
   static const String appVersion = '1.0.0';
   static const String appTagline = 'Save more, win more';
   
-  // Routes
   static const String routeSplash = '/';
   static const String routeOnboarding = '/onboarding';
   static const String routeLogin = '/login';
@@ -27,14 +25,12 @@ class AppConstants {
   static const String routeAchievements = '/achievements';
   static const String routeSettings = '/settings';
   
-  // Shared Preferences Keys
   static const String prefKeyUser = 'user_id';
   static const String prefKeyTheme = 'is_dark_mode';
   static const String prefKeyDuo = 'duo_id';
   static const String prefKeyToken = 'token';
   static const String prefKeyOnboardingComplete = 'onboarding_complete';
   
-  // Firebase Collections
   static const String collectionUsers = 'users';
   static const String collectionDuos = 'duos';
   static const String collectionExpenses = 'expenses';
@@ -42,13 +38,11 @@ class AppConstants {
   static const String collectionChallenges = 'challenges';
   static const String collectionAchievements = 'achievements';
   
-  // Default Values
   static const double defaultDailyBudget = 100.0;
   static const int duoCodeLength = 6;
   static const double defaultMonthlySalary = 0.0;
   static const List<String> defaultSavingGoals = [];
   
-  // Expense Categories
   static const List<String> expenseCategories = [
     'Food',
     'Transportation',
@@ -62,7 +56,6 @@ class AppConstants {
     'Other',
   ];
   
-  // Time Periods
   static const List<String> timePeriods = [
     'Daily',
     'Weekly',
@@ -71,7 +64,6 @@ class AppConstants {
     'Yearly',
   ];
   
-  // Challenge Types
   static const List<String> challengeTypes = [
     'Spend Less',
     'Save More',
@@ -80,7 +72,6 @@ class AppConstants {
     'Custom',
   ];
   
-  // Achievement Types
   static const List<String> achievementTypes = [
     'Savings Milestone',
     'Streak',
@@ -89,25 +80,20 @@ class AppConstants {
     'App Usage',
   ];
   
-  // Animation Durations
   static const Duration animationDurationShort = Duration(milliseconds: 200);
   static const Duration animationDurationMedium = Duration(milliseconds: 500);
   static const Duration animationDurationLong = Duration(milliseconds: 800);
   
-  // API Timeouts
   static const Duration apiTimeout = Duration(seconds: 30);
   
-  // Validation
   static const int minPasswordLength = 8;
   static const int maxDisplayNameLength = 30;
   
-  // UI Constants
   static const double defaultPadding = 16.0;
   static const double defaultBorderRadius = 8.0;
   static const double defaultIconSize = 24.0;
   static const double defaultButtonHeight = 48.0;
   
-  // Error Messages
   static const String errorGeneric = 'Something went wrong. Please try again.';
   static const String errorNetwork = 'Network error. Please check your connection.';
   static const String errorAuth = 'Authentication failed. Please try again.';

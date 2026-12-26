@@ -22,14 +22,12 @@ class ChallengesProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
   
-  // Get all challenges for a duo
   Future<void> getChallenges(String duoId) async {
     _setLoading(true);
     
     try {
       _challenges = await _challengeService.getChallenges(duoId);
       
-      // Setup real-time listener
       _setupRealTimeListener(duoId);
       
       notifyListeners();
@@ -40,7 +38,6 @@ class ChallengesProvider extends ChangeNotifier {
     }
   }
   
-  // Get active challenges
   Future<void> getActiveChallenges(String duoId) async {
     _setLoading(true);
     
@@ -54,7 +51,6 @@ class ChallengesProvider extends ChangeNotifier {
     }
   }
   
-  // Get completed challenges
   Future<void> getCompletedChallenges(String duoId) async {
     _setLoading(true);
     
@@ -68,7 +64,6 @@ class ChallengesProvider extends ChangeNotifier {
     }
   }
   
-  // Create a new challenge
   Future<bool> createChallenge(
     String duoId,
     String createdBy,
@@ -111,7 +106,6 @@ class ChallengesProvider extends ChangeNotifier {
     }
   }
   
-  // Update challenge status
   Future<bool> updateChallengeStatus(
     String duoId,
     String challengeId,
@@ -151,7 +145,6 @@ class ChallengesProvider extends ChangeNotifier {
     }
   }
   
-  // Complete a challenge for a user
   Future<bool> completeChallenge(
     String duoId,
     String challengeId,
@@ -196,7 +189,6 @@ class ChallengesProvider extends ChangeNotifier {
     }
   }
   
-  // Delete a challenge
   Future<bool> deleteChallenge(String duoId, String challengeId) async {
     _setLoading(true);
     
@@ -223,19 +215,16 @@ class ChallengesProvider extends ChangeNotifier {
     }
   }
   
-  // Set selected challenge
   void setSelectedChallenge(ChallengeModel challenge) {
     _selectedChallenge = challenge;
     notifyListeners();
   }
   
-  // Clear selected challenge
   void clearSelectedChallenge() {
     _selectedChallenge = null;
     notifyListeners();
   }
   
-  // Setup real-time listener for challenges
   void _setupRealTimeListener(String duoId) {
     (_firestore ?? FirebaseFirestore.instance)
         .collection(AppConstants.collectionChallenges)
@@ -252,7 +241,6 @@ class ChallengesProvider extends ChangeNotifier {
     });
   }
   
-  // Helper methods
   void _setLoading(bool value) {
     _isLoading = value;
     notifyListeners();

@@ -48,7 +48,6 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
       }
     });
     
-    // Debug print to verify goal selection is working
     debugPrint('Selected goals: $_selectedGoals');
   }
 
@@ -59,7 +58,6 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
         _customGoalController.clear();
       });
       
-      // Debug print to verify custom goal is added
       debugPrint('Added custom goal. Selected goals: $_selectedGoals');
     }
   }
@@ -77,13 +75,11 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
 
     final authProvider = Provider.of<AuthProvider>(context, listen: false);
     
-    // Show loading indicator immediately
     setState(() {});
     
     try {
       debugPrint('Starting registration with goals: $_selectedGoals');
       
-      // Add selected goals to user data
       final userData = {
         ...widget.userData,
         'savingGoals': _selectedGoals,
@@ -91,24 +87,21 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
       
       debugPrint('Calling authProvider.register with data: $userData');
       
-      // Register the user
       final success = await authProvider.register(
         userData['email'],
         userData['password'],
         userData['displayName'],
         double.parse(userData['monthlySalary']),
-        _selectedGoals, // Pass _selectedGoals directly to ensure it's not lost
+        _selectedGoals,
       );
       
       debugPrint('Registration result: $success');
       
       if (!mounted) return;
       
-      // FORCE NAVIGATION: Even if there are Firestore errors, if Firebase Auth created the account, proceed
       if (success || authProvider.user != null) {
         debugPrint('Registration successful or user object exists, navigating to home screen');
         
-        // Save any necessary data to shared preferences before navigation
         try {
           final prefs = await SharedPreferences.getInstance();
           if (authProvider.user != null) {
@@ -118,7 +111,6 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
           debugPrint('Error saving to shared preferences: $e');
         }
         
-        // Navigate to home screen - using pushReplacementNamed as a fallback if pushNamedAndRemoveUntil fails
         try {
           if (!mounted) return;
           Navigator.of(context).pushNamedAndRemoveUntil(
@@ -132,7 +124,6 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
         }
       } else {
         debugPrint('Registration failed with error: ${authProvider.error}');
-        // Show error
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -150,7 +141,6 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
     } catch (e) {
       debugPrint('Exception during registration: $e');
       
-      // Even if there's an exception, check if the user was created
       if (authProvider.user != null) {
         debugPrint('User exists despite exception, navigating to home screen');
         if (!mounted) return;
@@ -158,7 +148,6 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
         return;
       }
       
-      // Show error
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -192,7 +181,6 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Progress indicator
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
               child: Row(
@@ -263,7 +251,6 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
             
             const SizedBox(height: 16),
             
-            // Goals grid
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -333,7 +320,6 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
               ),
             ),
             
-            // Show selected goals as chips
             if (_selectedGoals.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -366,7 +352,6 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
                 ),
               ),
             
-            // Custom goal input
             Padding(
               padding: const EdgeInsets.all(24.0),
               child: Container(
@@ -398,7 +383,6 @@ class _SavingGoalsScreenState extends State<SavingGoalsScreen> {
               ),
             ),
             
-            // Next button
             Padding(
               padding: const EdgeInsets.all(24.0),
               child: authProvider.isLoading

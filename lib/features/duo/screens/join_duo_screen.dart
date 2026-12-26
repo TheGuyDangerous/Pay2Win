@@ -24,7 +24,6 @@ class _JoinDuoScreenState extends State<JoinDuoScreen> {
     super.dispose();
   }
 
-  // Join a duo with the entered code
   Future<void> _joinDuo() async {
     if (!_formKey.currentState!.validate()) return;
     
@@ -74,10 +73,8 @@ class _JoinDuoScreenState extends State<JoinDuoScreen> {
       
       body: Stack(
         children: [
-          // Background
           const DotMatrixBackground(),
           
-          // Main content
           SafeArea(
             child: Center(
               child: SingleChildScrollView(
@@ -87,7 +84,6 @@ class _JoinDuoScreenState extends State<JoinDuoScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // Icon
                       Container(
                         width: 80,
                         height: 80,
@@ -103,7 +99,6 @@ class _JoinDuoScreenState extends State<JoinDuoScreen> {
                       ),
                       const SizedBox(height: 24),
                       
-                      // Title
                       Text(
                         'JOIN AN EXISTING DUO',
                         style: theme.textTheme.headlineSmall?.copyWith(
@@ -114,7 +109,6 @@ class _JoinDuoScreenState extends State<JoinDuoScreen> {
                       ),
                       const SizedBox(height: 16),
                       
-                      // Description
                       Text(
                         'Enter the code shared by your friend to join their savings challenge.',
                         style: theme.textTheme.bodyLarge?.copyWith(
@@ -124,7 +118,6 @@ class _JoinDuoScreenState extends State<JoinDuoScreen> {
                       ),
                       const SizedBox(height: 40),
                       
-                      // Code input field
                       TextFormField(
                         controller: _codeController,
                         decoration: InputDecoration(
@@ -159,7 +152,6 @@ class _JoinDuoScreenState extends State<JoinDuoScreen> {
                       ),
                       const SizedBox(height: 40),
                       
-                      // Join button
                       SizedBox(
                         width: double.infinity,
                         height: 50,

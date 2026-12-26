@@ -43,10 +43,8 @@ class _LoginScreenState extends State<LoginScreen> {
     if (success) {
       Navigator.of(context).pushReplacementNamed(AppConstants.routeHome);
     } else if (authProvider.error != null) {
-      // Show a cleaner error message
       String errorMessage = 'Invalid email or password. Please try again.';
       
-      // Show a white-themed toast-like message
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -83,7 +81,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // Logo
                   Center(
                     child: Container(
                       width: 80,
@@ -114,7 +111,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 24),
                   
-                  // Title
                   Text(
                     'Welcome Back',
                     style: TextStyle(
@@ -129,7 +125,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 8),
                   
-                  // Subtitle
                   Text(
                     'Sign in to continue your saving journey',
                     style: TextStyle(
@@ -142,7 +137,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 48),
                   
-                  // Email field
                   CustomTextField(
                     controller: _emailController,
                     labelText: 'Email',
@@ -153,7 +147,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 16),
                   
-                  // Password field
                   CustomTextField(
                     controller: _passwordController,
                     labelText: 'Password',
@@ -176,7 +169,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 8),
                   
-                  // Forgot password
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
@@ -190,7 +182,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 24),
                   
-                  // Login button
                   CustomButton(
                     text: 'Sign In',
                     isLoading: authProvider.isLoading,
@@ -198,7 +189,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 24),
                   
-                  // Register link
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

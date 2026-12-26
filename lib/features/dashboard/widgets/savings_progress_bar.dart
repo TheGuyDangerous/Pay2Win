@@ -27,12 +27,10 @@ class SavingsProgressBar extends StatelessWidget {
     final borderColor = isDarkMode ? AppColors.white : AppColors.black;
     final textColor = isDarkMode ? AppColors.white : AppColors.black;
     
-    // Compact version of the savings progress bar for use in a scrollable tab view
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min, // Don't take more space than needed
+      mainAxisSize: MainAxisSize.min,
       children: [
-        // Chart title
         Text(
           'Savings Comparison ($period)',
           style: TextStyle(
@@ -45,7 +43,6 @@ class SavingsProgressBar extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         
-        // User 1 savings
         _buildSavingsBar(
           context,
           user1Name,
@@ -56,7 +53,6 @@ class SavingsProgressBar extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         
-        // User 2 savings
         _buildSavingsBar(
           context,
           user2Name,
@@ -67,7 +63,6 @@ class SavingsProgressBar extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         
-        // Winner announcement
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(12),
@@ -78,7 +73,6 @@ class SavingsProgressBar extends StatelessWidget {
           ),
           child: Stack(
             children: [
-              // Dot matrix pattern background
               Positioned.fill(
                 child: CustomPaint(
                   painter: DotMatrixPainter(
@@ -122,7 +116,6 @@ class SavingsProgressBar extends StatelessWidget {
         
         const SizedBox(height: 16),
         
-        // Savings trend visualization - compact version
         Container(
           width: double.infinity,
           decoration: BoxDecoration(
@@ -157,12 +150,10 @@ class SavingsProgressBar extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               
-              // Fixed-height chart that won't cause overflow
               SizedBox(
                 height: 120,
                 child: Stack(
                   children: [
-                    // Dot matrix pattern background
                     Positioned.fill(
                       child: CustomPaint(
                         painter: DotMatrixPainter(
@@ -198,15 +189,12 @@ class SavingsProgressBar extends StatelessWidget {
     Color borderColor,
     bool isDarkMode,
   ) {
-    // Calculate progress - assume max is 1000 for now
-    // Use absolute value to ensure progress is always positive
     final progress = (savings.abs() / 1000).clamp(0.0, 1.0);
     
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Name and amount
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -234,7 +222,6 @@ class SavingsProgressBar extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         
-        // Progress bar with dot matrix pattern
         Container(
           height: 10,
           width: double.infinity,
@@ -245,7 +232,6 @@ class SavingsProgressBar extends StatelessWidget {
           ),
           child: Stack(
             children: [
-              // Dot matrix pattern for background
               ClipRRect(
                 borderRadius: BorderRadius.circular(5),
                 child: CustomPaint(
@@ -256,7 +242,6 @@ class SavingsProgressBar extends StatelessWidget {
                   size: const Size.fromHeight(10),
                 ),
               ),
-              // Progress indicator
               FractionallySizedBox(
                 alignment: Alignment.centerLeft,
                 widthFactor: progress,
@@ -267,7 +252,6 @@ class SavingsProgressBar extends StatelessWidget {
                   ),
                 ),
               ),
-              // Dot grid pattern overlay on progress bar (for visual texture)
               ClipRect(
                 child: Align(
                   alignment: Alignment.centerLeft,
@@ -295,7 +279,6 @@ class SavingsProgressBar extends StatelessWidget {
   }
 }
 
-// Simplified chart for savings visualization that won't cause overflow
 class MonochromeSavingsChart extends StatelessWidget {
   final double user1Savings;
   final double user2Savings;
@@ -317,12 +300,10 @@ class MonochromeSavingsChart extends StatelessWidget {
     final barColor = isDarkMode ? AppColors.white : AppColors.black;
     final textColor = isDarkMode ? AppColors.white : AppColors.black;
     
-    // Create comparison data - ensure we use absolute values to prevent negative heights
     final double maxSavings = math.max(user1Savings.abs(), user2Savings.abs());
     final double user1Percentage = maxSavings > 0 ? user1Savings.abs() / maxSavings : 0;
     final double user2Percentage = maxSavings > 0 ? user2Savings.abs() / maxSavings : 0;
     
-    // Ensure we have a minimum height for visual purposes
     final double user1BarHeight = math.max(10.0, 50.0 * user1Percentage);
     final double user2BarHeight = math.max(10.0, 50.0 * user2Percentage);
     
@@ -330,7 +311,6 @@ class MonochromeSavingsChart extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        // User 1 bar and label
         Expanded(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -346,8 +326,8 @@ class MonochromeSavingsChart extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Container(
-                height: user1BarHeight, // Using calculated safe height
-                width: 32, // Smaller width for bars
+                height: user1BarHeight,
+                width: 32,
                 decoration: BoxDecoration(
                   color: barColor,
                   border: Border.all(color: barColor),
@@ -375,13 +355,12 @@ class MonochromeSavingsChart extends StatelessWidget {
           ),
         ),
         
-        // vs divider
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(height: 20), // Offset to align with bars
+              const SizedBox(height: 20),
               Container(
                 height: 30,
                 width: 1,
@@ -401,7 +380,6 @@ class MonochromeSavingsChart extends StatelessWidget {
           ),
         ),
         
-        // User 2 bar and label
         Expanded(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -417,8 +395,8 @@ class MonochromeSavingsChart extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Container(
-                height: user2BarHeight, // Using calculated safe height
-                width: 32, // Smaller width for bars
+                height: user2BarHeight,
+                width: 32,
                 decoration: BoxDecoration(
                   color: barColor.withAlpha((0.6 * 255).round()),
                   border: Border.all(color: barColor.withAlpha((0.6 * 255).round())),
@@ -450,7 +428,6 @@ class MonochromeSavingsChart extends StatelessWidget {
   }
 }
 
-// Custom painter for dot matrix pattern
 class DotMatrixPainter extends CustomPainter {
   final Color dotColor;
   final double spacing;

@@ -67,14 +67,12 @@ class AchievementModel {
     );
   }
   
-  // Helper method to check if achievement is recent (earned in the last 7 days)
   bool get isRecent {
     final now = DateTime.now();
     final sevenDaysAgo = now.subtract(const Duration(days: 7));
     return earnedAt.isAfter(sevenDaysAgo);
   }
   
-  // Helper method to get formatted earned date
   String get formattedEarnedDate {
     final day = earnedAt.day.toString().padLeft(2, '0');
     final month = earnedAt.month.toString().padLeft(2, '0');
@@ -83,7 +81,6 @@ class AchievementModel {
   }
 }
 
-// Achievement Types
 class AchievementTypes {
   static const String savingsMilestone = 'Savings Milestone';
   static const String streak = 'Streak';
@@ -92,7 +89,6 @@ class AchievementTypes {
   static const String appUsage = 'App Usage';
 }
 
-// Predefined Achievements
 class PredefinedAchievements {
   static AchievementModel firstSaving({required String userId}) {
     return AchievementModel(

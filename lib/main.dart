@@ -33,32 +33,23 @@ import 'package:pay2win/features/duo/screens/create_duo_screen.dart';
 import 'package:pay2win/features/duo/screens/join_duo_screen.dart';
 import 'package:pay2win/features/duo/screens/duo_management_screen.dart';
 
-// Global variable to track Firebase initialization status
 bool isFirebaseInitialized = false;
 String? firebaseErrorMessage;
 
-// Flag to use mock data if Firestore is unavailable
 bool useMockData = false;
 
-// Class to help reset all providers' state
 class GlobalProviderResets {
   static void resetAllProviders(BuildContext context) {
-    // Reset the DuoProvider by forcing it to re-initialize
     final duoProvider = Provider.of<DuoProvider>(context, listen: false);
     duoProvider.clearDuo();
-    
-    // Call specific reset methods or clear data as needed
-    // These methods will be added to the respective providers
   }
 }
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Load environment variables
   await dotenv.load(fileName: '.env');
   
-  // Initialize Firebase using the DefaultFirebaseOptions
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -68,7 +59,6 @@ void main() async {
     isFirebaseInitialized = false;
     firebaseErrorMessage = e.toString();
     
-    // Enable mock data when Firebase is unavailable
     useMockData = true;
     debugPrint('Mock data mode enabled for development');
   }

@@ -19,9 +19,6 @@ class ExpenseComparisonChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // For simplicity, we're showing a placeholder for the chart
-    // In a real app, you would use a charting library like fl_chart
-    
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final borderColor = isDarkMode ? AppColors.white : AppColors.black;
     final textColor = isDarkMode ? AppColors.white : AppColors.black;
@@ -29,7 +26,6 @@ class ExpenseComparisonChart extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Chart title
         Text(
           'Spending Comparison ($period)',
           style: TextStyle(
@@ -42,7 +38,6 @@ class ExpenseComparisonChart extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         
-        // Chart legend
         Row(
           children: [
             _buildLegendItem(context, user1Name, textColor),
@@ -52,9 +47,8 @@ class ExpenseComparisonChart extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         
-        // Chart container with fixed height to prevent overflow
         Container(
-          height: 250, // Fixed height to prevent overflow
+          height: 250,
           width: double.infinity,
           decoration: BoxDecoration(
             border: Border.all(color: borderColor.withOpacity(0.5)),
@@ -63,7 +57,6 @@ class ExpenseComparisonChart extends StatelessWidget {
           ),
           child: Stack(
             children: [
-              // Dot matrix pattern background
               Positioned.fill(
                 child: CustomPaint(
                   painter: DotMatrixPainter(
@@ -155,7 +148,6 @@ class ExpenseComparisonChart extends StatelessWidget {
   }
 }
 
-// A beginner-friendly bar chart implementation with clear labels
 class BeginnerfriendlyBarChart extends StatelessWidget {
   final List<Map<String, dynamic>> user1Data;
   final List<Map<String, dynamic>> user2Data;
@@ -174,7 +166,6 @@ class BeginnerfriendlyBarChart extends StatelessWidget {
   
   @override
   Widget build(BuildContext context) {
-    // Use a smaller subset of data for clarity - just show 4 data points max
     final displayData = user1Data.length > 4 
       ? user1Data.sublist(user1Data.length - 4) 
       : user1Data;
@@ -183,7 +174,6 @@ class BeginnerfriendlyBarChart extends StatelessWidget {
       ? user2Data.sublist(user2Data.length - 4) 
       : user2Data;
     
-    // Find the maximum value for scaling
     double maxValue = 0;
     for (var item in displayData) {
       if ((item['amount'] as double) > maxValue) {
@@ -196,7 +186,6 @@ class BeginnerfriendlyBarChart extends StatelessWidget {
       }
     }
     
-    // If no data or max is 0, set a default
     if (maxValue == 0) maxValue = 100;
     
     final barColor = isDarkMode ? AppColors.white : AppColors.black;
@@ -204,14 +193,12 @@ class BeginnerfriendlyBarChart extends StatelessWidget {
     
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Safe check for constraints
         if (constraints.maxHeight <= 0) {
-          return const SizedBox(); // Return empty widget if no height
+          return const SizedBox();
         }
         
         return Row(
           children: [
-            // Left side labels (Y-axis)
             Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -237,11 +224,9 @@ class BeginnerfriendlyBarChart extends StatelessWidget {
             
             const SizedBox(width: 8),
             
-            // Bar chart area
             Expanded(
               child: Column(
                 children: [
-                  // Bars area
                   Expanded(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -263,7 +248,7 @@ class BeginnerfriendlyBarChart extends StatelessWidget {
                                 user1Value, 
                                 user2Value, 
                                 maxValue, 
-                                constraints.maxHeight - 20, // Leave space for labels
+                                constraints.maxHeight - 20,
                                 barColor,
                                 textColor,
                                 label,
@@ -275,7 +260,6 @@ class BeginnerfriendlyBarChart extends StatelessWidget {
                     ),
                   ),
                   
-                  // Helper text
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
@@ -306,13 +290,11 @@ class BeginnerfriendlyBarChart extends StatelessWidget {
     Color textColor,
     String label,
   ) {
-    // Calculate heights as percentage of max value
     final user1Height = (user1Value / maxValue) * availableHeight;
     final user2Height = (user2Value / maxValue) * availableHeight;
     
     return Column(
       children: [
-        // Values at the top
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
@@ -337,13 +319,11 @@ class BeginnerfriendlyBarChart extends StatelessWidget {
         
         const SizedBox(height: 2),
         
-        // Bars
         Expanded(
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              // User 1 bar
               Container(
                 width: 12,
                 height: user1Height.isFinite && user1Height > 0 ? user1Height : 0,
@@ -360,7 +340,6 @@ class BeginnerfriendlyBarChart extends StatelessWidget {
                   ),
                 ),
               ),
-              // User 2 bar
               Container(
                 width: 12,
                 height: user2Height.isFinite && user2Height > 0 ? user2Height : 0,
@@ -381,7 +360,6 @@ class BeginnerfriendlyBarChart extends StatelessWidget {
           ),
         ),
         
-        // Label at the bottom
         const SizedBox(height: 4),
         Text(
           label,
@@ -398,7 +376,6 @@ class BeginnerfriendlyBarChart extends StatelessWidget {
   }
 }
 
-// Custom painter for dot matrix pattern
 class DotMatrixPainter extends CustomPainter {
   final Color dotColor;
   final double spacing;

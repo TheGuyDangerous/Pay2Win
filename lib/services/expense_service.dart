@@ -3,7 +3,7 @@ import '../core/constants/app_constants.dart';
 import '../models/expense_model.dart';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../main.dart'; // Import to access useMockData
+import '../main.dart';
 import 'package:flutter/foundation.dart';
 
 class ExpenseService {
@@ -11,27 +11,20 @@ class ExpenseService {
 
   final FirebaseFirestore? _injectedFirestore;
 
-  // Looked up on use, not on creation: in demo mode Firebase is not
-  // initialized and FirebaseFirestore.instance throws.
   FirebaseFirestore get _firestore =>
       _injectedFirestore ?? FirebaseFirestore.instance;
   
-  // Get all expenses for a duo
   Future<List<ExpenseModel>> getExpenses(String duoId) async {
     try {
-      // Check if we're using mock data
       if (useMockData) {
-        // Use local storage for mock data
         final prefs = await SharedPreferences.getInstance();
         final expensesJson = prefs.getStringList('expenses_$duoId') ?? [];
         
-        // Convert JSON strings to ExpenseModel objects
         return expensesJson
             .map((json) => ExpenseModel.fromJson(jsonDecode(json)))
             .toList()
-            ..sort((a, b) => b.timestamp.compareTo(a.timestamp)); // Sort by timestamp, newest first
+            ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
       } else {
-        // Use Firestore for real data
         final querySnapshot = await _firestore
             .collection(AppConstants.collectionExpenses)
             .doc(duoId)
@@ -49,7 +42,6 @@ class ExpenseService {
     }
   }
   
-  // Get recent expenses for a duo
   Future<List<ExpenseModel>> getRecentExpenses(String duoId) async {
     try {
       final querySnapshot = await _firestore
@@ -68,7 +60,6 @@ class ExpenseService {
     }
   }
   
-  // Get expenses by category
   Future<List<ExpenseModel>> getExpensesByCategory(
     String duoId,
     String category,
@@ -90,7 +81,6 @@ class ExpenseService {
     }
   }
   
-  // Get expenses by date range
   Future<List<ExpenseModel>> getExpensesByDateRange(
     String duoId,
     DateTime startDate,
@@ -114,31 +104,23 @@ class ExpenseService {
     }
   }
   
-  // Add a new expense
   Future<String> addExpense(String duoId, ExpenseModel expense) async {
     try {
-      // Check if we're using mock data
       if (useMockData) {
-        // Use local storage for mock data
         final prefs = await SharedPreferences.getInstance();
         
-        // Generate a random ID
         final expenseId = DateTime.now().millisecondsSinceEpoch.toString();
         final expenseWithId = expense.copyWith(id: expenseId);
         
-        // Get existing expenses from local storage
         final expensesJson = prefs.getStringList('expenses_$duoId') ?? [];
         
-        // Add the new expense
         expensesJson.add(jsonEncode(expenseWithId.toJson()));
         
-        // Save back to local storage
         await prefs.setStringList('expenses_$duoId', expensesJson);
         
         debugPrint('Added mock expense with ID: $expenseId');
         return expenseId;
       } else {
-        // Use Firestore for real data
         final docRef = _firestore
             .collection(AppConstants.collectionExpenses)
             .doc(duoId)
@@ -157,7 +139,6 @@ class ExpenseService {
     }
   }
   
-  // Update an existing expense
   Future<bool> updateExpense(String duoId, ExpenseModel expense) async {
     try {
       await _firestore
@@ -173,7 +154,6 @@ class ExpenseService {
     }
   }
   
-  // Delete an expense
   Future<bool> deleteExpense(String duoId, String expenseId) async {
     try {
       await _firestore

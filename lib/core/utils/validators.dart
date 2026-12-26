@@ -1,5 +1,4 @@
 class Validators {
-  // Email validation
   static String? validateEmail(String? value) {
     if (value == null || value.isEmpty) {
       return 'Email is required';
@@ -16,7 +15,6 @@ class Validators {
     return null;
   }
   
-  // Password validation
   static String? validatePassword(String? value) {
     if (value == null || value.isEmpty) {
       return 'Password is required';
@@ -29,7 +27,6 @@ class Validators {
     return null;
   }
   
-  // Name validation
   static String? validateName(String? value) {
     if (value == null || value.isEmpty) {
       return 'Name is required';
@@ -42,7 +39,6 @@ class Validators {
     return null;
   }
   
-  // Salary validation
   static String? validateSalary(String? value) {
     if (value == null || value.isEmpty) {
       return 'Salary is required';
@@ -61,7 +57,6 @@ class Validators {
     return null;
   }
   
-  // Amount validation
   static String? validateAmount(String? value) {
     if (value == null || value.isEmpty) {
       return 'Amount is required';
@@ -80,7 +75,6 @@ class Validators {
     return null;
   }
   
-  // Required field validation
   static String? validateRequired(String? value, String fieldName) {
     if (value == null || value.isEmpty) {
       return '$fieldName is required';
@@ -89,7 +83,6 @@ class Validators {
     return null;
   }
   
-  // Confirm password validation
   static String? validateConfirmPassword(String? value, String password) {
     if (value == null || value.isEmpty) {
       return 'Confirm password is required';
@@ -102,7 +95,6 @@ class Validators {
     return null;
   }
   
-  // Duo code validation
   static String? validateDuoCode(String? value) {
     if (value == null || value.isEmpty) {
       return 'Duo code is required';

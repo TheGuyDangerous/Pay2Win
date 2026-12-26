@@ -1,8 +1,6 @@
 name: Set up the app
 description: Installs Flutter and the packages, and writes the git-ignored Firebase files.
 
-# Firebase values are read from the environment of the step that uses this
-# action. Without them the app gets placeholders, see tool/write_firebase_config.sh.
 runs:
   using: composite
   steps:

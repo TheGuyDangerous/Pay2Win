@@ -82,7 +82,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Icon
           Icon(
             Icons.lock_reset_outlined,
             size: 72,
@@ -90,7 +89,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           const SizedBox(height: 24),
           
-          // Title
           Text(
             'Forgot your password?',
             style: TextStyle(
@@ -103,7 +101,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           const SizedBox(height: 16),
           
-          // Description
           Text(
             'Enter the email address associated with your account, and we\'ll send you a link to reset your password.',
             style: TextStyle(
@@ -114,7 +111,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           const SizedBox(height: 32),
           
-          // Email input
           CustomTextField(
             controller: _emailController,
             labelText: 'Email',
@@ -125,7 +121,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           const SizedBox(height: 32),
           
-          // Reset button
           CustomButton(
             text: 'Send Reset Link',
             isLoading: _isSubmitting,
@@ -133,7 +128,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           const SizedBox(height: 16),
           
-          // Back to login
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();

@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 import '../core/constants/app_constants.dart';
 import '../models/user_model.dart';
-import '../main.dart'; // Import for useMockData
+import '../main.dart';
 
 class AuthService {
   AuthService({FirebaseAuth? auth, FirebaseFirestore? firestore})
@@ -15,22 +15,16 @@ class AuthService {
   final FirebaseAuth? _injectedAuth;
   final FirebaseFirestore? _injectedFirestore;
 
-  // Looked up on use, not on creation: in demo mode Firebase is not
-  // initialized and the .instance getters throw.
   FirebaseAuth get _auth => _injectedAuth ?? FirebaseAuth.instance;
   FirebaseFirestore get _firestore =>
       _injectedFirestore ?? FirebaseFirestore.instance;
   
-  // Get current user
   User? get currentUser => _auth.currentUser;
   
-  // Get current user ID
   String? get currentUserId => _auth.currentUser?.uid;
   
-  // Stream of auth state changes
   Stream<User?> get authStateChanges => _auth.authStateChanges();
   
-  // Get current user data from Firestore
   Future<UserModel?> getCurrentUser() async {
     try {
       final user = _auth.currentUser;
@@ -45,7 +39,6 @@ class AuthService {
     }
   }
   
-  // Sign in with email and password
   Future<UserCredential> signInWithEmailAndPassword(
     String email,
     String password,
@@ -56,7 +49,6 @@ class AuthService {
         password: password,
       );
       
-      // Check if user document exists in Firestore
       try {
         final docSnapshot = await _firestore
             .collection(AppConstants.collectionUsers)
@@ -64,7 +56,6 @@ class AuthService {
             .get();
         
         if (!docSnapshot.exists) {
-          // Create a basic user document if it doesn't exist
           debugPrint('User document not found in Firestore. Creating a new one.');
           final newUser = UserModel(
             id: userCredential.user!.uid,
@@ -84,7 +75,6 @@ class AuthService {
           
           debugPrint('Created new user document in Firestore');
         } else {
-          // Update last active timestamp
           await _firestore
               .collection(AppConstants.collectionUsers)
               .doc(userCredential.user!.uid)
@@ -94,7 +84,6 @@ class AuthService {
         }
       } catch (firestoreError) {
         debugPrint('Error checking/creating Firestore document: $firestoreError');
-        // Don't fail the sign-in process if Firestore operations fail
       }
       
       return userCredential;
@@ -103,7 +92,6 @@ class AuthService {
     }
   }
   
-  // Register with email and password
   Future<UserCredential> registerWithEmailAndPassword(
     String email,
     String password,
@@ -115,7 +103,6 @@ class AuthService {
     
     UserCredential userCredential;
     
-    // First step: Create Firebase Auth account - this is critical and must succeed
     try {
       userCredential = await _auth.createUserWithEmailAndPassword(
         email: email,
@@ -128,10 +115,8 @@ class AuthService {
       throw Exception('Failed to register authentication: ${authError.toString()}');
     }
     
-    // Second step: Try to create Firestore document - this can fail and we'll still proceed
     if (userCredential.user != null) {
       try {
-        // Create user document in Firestore
         final user = UserModel(
           id: userCredential.user!.uid,
           email: email,
@@ -158,7 +143,6 @@ class AuthService {
         
         debugPrint('User data saved to Firestore successfully');
       } catch (firestoreError) {
-        // Log but don't fail the whole registration process
         debugPrint('Non-critical error saving to Firestore: $firestoreError');
         debugPrint('Continuing with auth-only registration');
       }
@@ -167,12 +151,10 @@ class AuthService {
     return userCredential;
   }
   
-  // Sign out
   Future<void> signOut() async {
     try {
       await _auth.signOut();
       
-      // Clear shared preferences
       final prefs = await SharedPreferences.getInstance();
       await prefs.remove(AppConstants.prefKeyUser);
       await prefs.remove(AppConstants.prefKeyDuo);
@@ -181,7 +163,6 @@ class AuthService {
     }
   }
   
-  // Reset password
   Future<void> resetPassword(String email) async {
     try {
       await _auth.sendPasswordResetEmail(email: email);
@@ -190,7 +171,6 @@ class AuthService {
     }
   }
   
-  // Get user data from Firestore
   Future<UserModel> getUserData(String userId) async {
     try {
       final doc = await _firestore
@@ -201,10 +181,8 @@ class AuthService {
       if (doc.exists) {
         return UserModel.fromJson(doc.data()!);
       } else {
-        // If document doesn't exist, create a basic one
         debugPrint('User document not found in Firestore. Creating a new one from getUserData.');
         
-        // Get basic info from Firebase Auth
         User? authUser = _auth.currentUser;
         String email = authUser?.email ?? 'user@example.com';
         String displayName = authUser?.displayName ?? email.split('@')[0];
@@ -220,7 +198,6 @@ class AuthService {
           lastActive: DateTime.now(),
         );
         
-        // Save to Firestore
         await _firestore
             .collection(AppConstants.collectionUsers)
             .doc(userId)
@@ -234,7 +211,6 @@ class AuthService {
     }
   }
   
-  // Update user data in Firestore
   Future<void> updateUserData(UserModel user) async {
     try {
       await _firestore
@@ -246,22 +222,18 @@ class AuthService {
     }
   }
   
-  // Update profile picture
   Future<void> updateProfilePicture(String userId, String? profilePictureUrl) async {
     try {
       if (useMockData) {
-        // In mock mode, just pretend the update succeeded
         debugPrint('Mock profile picture updated to: $profilePictureUrl');
         return;
       }
       
-      // For real mode, update in Firestore
       await _firestore
           .collection(AppConstants.collectionUsers)
           .doc(userId)
           .update({'profilePicture': profilePictureUrl});
       
-      // Update photo URL in Firebase Auth
       if (currentUser != null) {
         await currentUser!.updatePhotoURL(profilePictureUrl);
       }
@@ -271,10 +243,8 @@ class AuthService {
     }
   }
   
-  // Check if email is already in use
   Future<bool> isEmailInUse(String email) async {
     try {
-      // Instead of checking beforehand, we'll return false and let the registration attempt handle any conflicts
       return false;
     } catch (e) {
       return false;

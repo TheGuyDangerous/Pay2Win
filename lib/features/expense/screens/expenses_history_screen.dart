@@ -16,13 +16,12 @@ class ExpensesHistoryScreen extends StatefulWidget {
 }
 
 class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
-  String _selectedFilter = 'All'; // Default filter
+  String _selectedFilter = 'All';
   bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
-    // The provider notifies its listeners, which is not allowed during a build.
     WidgetsBinding.instance.addPostFrameCallback((_) => _loadExpenses());
   }
 
@@ -34,10 +33,8 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
     final expenseProvider = Provider.of<ExpenseProvider>(context, listen: false);
     
     try {
-      // In a real app, you'd get the actual duo ID from a provider or service
       await expenseProvider.getExpenses("current_duo_id");
     } catch (e) {
-      // Handle error
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -105,7 +102,6 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
     final textColor = isDarkMode ? AppColors.white : AppColors.black;
     final borderColor = isDarkMode ? AppColors.white : AppColors.black;
 
-    // Check if user has an active duo
     if (!duoProvider.hasDuo) {
       return Scaffold(
         appBar: AppBar(
@@ -114,7 +110,6 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
         ),
         body: Stack(
           children: [
-            // Dot matrix pattern background
             Positioned.fill(
               child: CustomPaint(
                 painter: DotMatrixPainter(
@@ -174,7 +169,6 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
       );
     }
 
-    // Filter expenses based on selected filter
     final filteredExpenses = _selectedFilter == 'All'
         ? expenses
         : expenses.where((e) => e.category == _selectedFilter).toList();
@@ -192,7 +186,6 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
       ),
       body: Stack(
         children: [
-          // Dot matrix pattern background
           Positioned.fill(
             child: CustomPaint(
               painter: DotMatrixPainter(
@@ -205,7 +198,6 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Category filter
                 Padding(
                   padding: const EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 8),
                   child: Text(
@@ -218,7 +210,6 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
                     ),
                   ),
                 ),
-                // Filter chips
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -237,7 +228,6 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
                 ),
                 const SizedBox(height: 16),
                 
-                // Expense list
                 Expanded(
                   child: _isLoading
                       ? Center(
@@ -334,7 +324,6 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
   Widget _buildExpenseCard(ExpenseModel expense, Color textColor, Color borderColor) {
     return InkWell(
       onTap: () {
-        // Show expense details or push to details screen
         final expenseProvider = Provider.of<ExpenseProvider>(context, listen: false);
         expenseProvider.setSelectedExpense(expense);
         Navigator.pushNamed(context, AppConstants.routeExpenseDetails);
@@ -349,7 +338,6 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Category and amount
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -383,7 +371,6 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
             ),
             const SizedBox(height: 8),
             
-            // Description
             Text(
               expense.description,
               style: TextStyle(
@@ -396,7 +383,6 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
             ),
             const SizedBox(height: 8),
             
-            // Date and payment method
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -445,7 +431,6 @@ class _ExpensesHistoryScreenState extends State<ExpensesHistoryScreen> {
   }
 }
 
-// Custom painter for dot matrix pattern
 class DotMatrixPainter extends CustomPainter {
   final Color dotColor;
   final double spacing;

@@ -96,7 +96,6 @@ class _MessagesScreenState extends State<MessagesScreen> {
 
       if (success) {
         _messageController.clear();
-        // Scroll to the bottom after the message is sent
         if (_scrollController.hasClients) {
           _scrollController.animateTo(
             0,
@@ -137,21 +136,17 @@ class _MessagesScreenState extends State<MessagesScreen> {
     }
 
     try {
-      // Load the selected expense
       await expenseProvider.getExpenses(duoProvider.currentDuo!.id);
       
-      // Find the expense with the matching ID
       final expense = expenseProvider.expenses.firstWhere(
         (e) => e.id == expenseId,
         orElse: () => throw Exception('Expense not found'),
       );
       
-      // Set it as the selected expense
       expenseProvider.setSelectedExpense(expense);
       
       if (!mounted) return;
       
-      // Navigate to the expense details screen
       Navigator.of(context).push(
         MaterialPageRoute(
           builder: (context) => const ExpenseDetailsScreen(),
@@ -170,10 +165,8 @@ class _MessagesScreenState extends State<MessagesScreen> {
     final messages = messagingProvider.messages;
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
-    // Check if the duo exists
     final hasDuo = duoProvider.currentDuo != null;
     
-    // Get colors based on theme
     final textColor = isDarkMode ? AppColors.white : AppColors.black;
     final borderColor = isDarkMode ? AppColors.white.withOpacity(0.3) : AppColors.black.withOpacity(0.3);
     final backgroundColor = isDarkMode ? AppColors.black : AppColors.white;
@@ -215,7 +208,6 @@ class _MessagesScreenState extends State<MessagesScreen> {
                   CustomButton(
                     text: "GO TO DUO SETUP",
                     onPressed: () {
-                      // Navigate to duo setup screen
                       Navigator.of(context).pushNamed('/duo');
                     },
                     isLoading: false,
@@ -225,7 +217,6 @@ class _MessagesScreenState extends State<MessagesScreen> {
             )
           : Stack(
               children: [
-                // Dot matrix pattern background
                 Positioned.fill(
                   child: CustomPaint(
                     painter: DotMatrixPainter(
@@ -236,7 +227,6 @@ class _MessagesScreenState extends State<MessagesScreen> {
                 ),
                 Column(
                   children: [
-                    // Messages list
                     Expanded(
                       child: _isLoading && messages.isEmpty
                           ? Center(
@@ -322,7 +312,6 @@ class _MessagesScreenState extends State<MessagesScreen> {
                                 ),
                     ),
                     
-                    // Message input
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -363,7 +352,6 @@ class _MessagesScreenState extends State<MessagesScreen> {
                         ],
                       ),
                     ),
-                    // Padding to handle keyboard
                     Padding(padding: MediaQuery.of(context).viewInsets),
                   ],
                 ),
@@ -461,7 +449,6 @@ class _MessagesScreenState extends State<MessagesScreen> {
                     ],
                   ),
                 ),
-                // Time stamp
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
                   child: Text(
@@ -494,7 +481,6 @@ class _MessagesScreenState extends State<MessagesScreen> {
   }
 }
 
-// Custom painter for dot matrix pattern
 class DotMatrixPainter extends CustomPainter {
   final Color dotColor;
   final double spacing;

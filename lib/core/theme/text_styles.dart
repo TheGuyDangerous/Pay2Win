@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'colors.dart';
 
 class TextStyles {
-  // Base Text Style
   static const TextStyle baseTextStyle = TextStyle(
     fontFamily: 'SpaceMono',
     color: AppColors.black,
@@ -10,7 +9,6 @@ class TextStyles {
     letterSpacing: 0.5,
   );
   
-  // Headings
   static const TextStyle heading1 = TextStyle(
     fontFamily: 'SpaceMono',
     fontSize: 28,
@@ -38,7 +36,6 @@ class TextStyles {
     color: AppColors.black,
   );
   
-  // Body Text
   static const TextStyle bodyText = TextStyle(
     fontFamily: 'SpaceMono',
     fontSize: 16,
@@ -57,7 +54,6 @@ class TextStyles {
     color: AppColors.black,
   );
   
-  // Small Text
   static const TextStyle smallText = TextStyle(
     fontFamily: 'SpaceMono',
     fontSize: 12,
@@ -67,7 +63,6 @@ class TextStyles {
     color: AppColors.black,
   );
   
-  // Button Text
   static const TextStyle buttonText = TextStyle(
     fontFamily: 'SpaceMono',
     fontSize: 14,
@@ -77,7 +72,6 @@ class TextStyles {
     color: AppColors.black,
   );
   
-  // Tab Label
   static const TextStyle tabLabel = TextStyle(
     fontFamily: 'SpaceMono',
     fontSize: 14,
@@ -87,7 +81,6 @@ class TextStyles {
     color: AppColors.black,
   );
   
-  // Hint Text
   static const TextStyle hintText = TextStyle(
     fontFamily: 'SpaceMono',
     fontSize: 16,
@@ -97,7 +90,6 @@ class TextStyles {
     color: AppColors.darkGrey,
   );
   
-  // Caption Text
   static const TextStyle captionText = TextStyle(
     fontFamily: 'SpaceMono',
     fontSize: 10,
@@ -107,7 +99,6 @@ class TextStyles {
     color: AppColors.darkGrey,
   );
   
-  // Amount Text
   static const TextStyle amountText = TextStyle(
     fontFamily: 'SpaceMono',
     fontSize: 32,
@@ -117,7 +108,6 @@ class TextStyles {
     color: AppColors.black,
   );
   
-  // Error Text
   static const TextStyle errorText = TextStyle(
     fontFamily: 'SpaceMono',
     fontSize: 12,

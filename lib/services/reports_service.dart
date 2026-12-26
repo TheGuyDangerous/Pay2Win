@@ -6,13 +6,11 @@ import '../models/expense_model.dart';
 import '../models/user_model.dart';
 
 class ReportsService {
-  // Generate daily comparison
   Future<Map<String, dynamic>> generateDailyComparison(
     List<ExpenseModel> expenses,
     String userId,
     String partnerId,
   ) async {
-    // Group expenses by day
     final Map<String, Map<String, double>> dailyExpenses = {};
     
     for (final expense in expenses) {
@@ -32,7 +30,6 @@ class ReportsService {
       }
     }
     
-    // Convert to list for chart data
     final List<Map<String, dynamic>> chartData = [];
     
     dailyExpenses.forEach((day, data) {
@@ -43,7 +40,6 @@ class ReportsService {
       });
     });
     
-    // Sort by date
     chartData.sort((a, b) => a['day'].compareTo(b['day']));
     
     return {
@@ -52,13 +48,11 @@ class ReportsService {
     };
   }
   
-  // Generate weekly comparison
   Future<Map<String, dynamic>> generateWeeklyComparison(
     List<ExpenseModel> expenses,
     String userId,
     String partnerId,
   ) async {
-    // Group expenses by week
     final Map<String, Map<String, double>> weeklyExpenses = {};
     
     for (final expense in expenses) {
@@ -79,7 +73,6 @@ class ReportsService {
       }
     }
     
-    // Convert to list for chart data
     final List<Map<String, dynamic>> chartData = [];
     
     weeklyExpenses.forEach((week, data) {
@@ -90,7 +83,6 @@ class ReportsService {
       });
     });
     
-    // Sort by week number
     chartData.sort((a, b) => a['week'].compareTo(b['week']));
     
     return {
@@ -99,13 +91,11 @@ class ReportsService {
     };
   }
   
-  // Generate monthly comparison
   Future<Map<String, dynamic>> generateMonthlyComparison(
     List<ExpenseModel> expenses,
     String userId,
     String partnerId,
   ) async {
-    // Group expenses by month
     final Map<String, Map<String, double>> monthlyExpenses = {};
     
     for (final expense in expenses) {
@@ -125,7 +115,6 @@ class ReportsService {
       }
     }
     
-    // Convert to list for chart data
     final List<Map<String, dynamic>> chartData = [];
     
     monthlyExpenses.forEach((month, data) {
@@ -136,7 +125,6 @@ class ReportsService {
       });
     });
     
-    // Sort by month
     chartData.sort((a, b) => a['month'].compareTo(b['month']));
     
     return {
@@ -145,13 +133,11 @@ class ReportsService {
     };
   }
   
-  // Generate category comparison
   Future<Map<String, dynamic>> generateCategoryComparison(
     List<ExpenseModel> expenses,
     String userId,
     String partnerId,
   ) async {
-    // Group expenses by category
     final Map<String, Map<String, double>> categoryExpenses = {};
     
     for (final expense in expenses) {
@@ -171,7 +157,6 @@ class ReportsService {
       }
     }
     
-    // Convert to list for chart data
     final List<Map<String, dynamic>> chartData = [];
     
     categoryExpenses.forEach((category, data) {
@@ -182,7 +167,6 @@ class ReportsService {
       });
     });
     
-    // Sort by category name
     chartData.sort((a, b) => a['category'].compareTo(b['category']));
     
     return {
@@ -191,7 +175,6 @@ class ReportsService {
     };
   }
   
-  // Export reports as PDF
   Future<String> exportReportsPDF(
     String duoId,
     UserModel user,
@@ -205,7 +188,6 @@ class ReportsService {
   ) async {
     final pdf = pw.Document();
     
-    // Add title page
     pdf.addPage(
       pw.Page(
         build: (context) => pw.Center(
@@ -235,7 +217,6 @@ class ReportsService {
       ),
     );
     
-    // Add summary page
     pdf.addPage(
       pw.Page(
         build: (context) => pw.Column(
@@ -267,7 +248,6 @@ class ReportsService {
       ),
     );
     
-    // Save the PDF
     final output = await getTemporaryDirectory();
     final file = File('${output.path}/financial_report.pdf');
     await file.writeAsBytes(await pdf.save());
@@ -275,9 +255,7 @@ class ReportsService {
     return file.path;
   }
   
-  // Export data as CSV
   Future<String> exportDataCSV(List<ExpenseModel> expenses) async {
-    // Prepare CSV data
     final List<List<dynamic>> csvData = [
       ['ID', 'User ID', 'Amount', 'Category', 'Description', 'Date', 'Payment Method'],
     ];
@@ -294,10 +272,8 @@ class ReportsService {
       ]);
     }
     
-    // Convert to CSV string
     final csvString = const ListToCsvConverter().convert(csvData);
     
-    // Save the CSV
     final output = await getTemporaryDirectory();
     final file = File('${output.path}/expenses.csv');
     await file.writeAsString(csvString);
@@ -305,7 +281,6 @@ class ReportsService {
     return file.path;
   }
   
-  // Helper methods
   String _formatDate(DateTime date) {
     return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
   }

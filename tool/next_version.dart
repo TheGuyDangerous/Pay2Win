@@ -1,25 +1,12 @@
-// Works out the version of the next release.
-//
-//   dart tool/next_version.dart <released pubspec.yaml> < list-of-git-tags
-//
-// Prints name=, build= and tag= lines in the format of $GITHUB_OUTPUT.
-// The logic has no package imports, so it runs before `flutter pub get`.
 import 'dart:io';
 import 'dart:math';
 
-/// A release version: the `1.2.3` name and the build number behind `+`.
 typedef ReleaseVersion = ({String name, int build});
 
 final _pubspecVersion =
     RegExp(r'^version:\s*(\d+\.\d+\.\d+)(?:\+(\d+))?\s*$', multiLine: true);
 final _releaseTag = RegExp(r'^v?(\d+\.\d+\.\d+)$');
 
-/// Returns the version to release after [tags], given the text of the pubspec
-/// that is on the main branch.
-///
-/// A version name in the pubspec that is newer than every tag is used as it is,
-/// which is how to start a new minor or major version. Otherwise the patch
-/// number of the newest tag goes up by one. The build number always goes up.
 ReleaseVersion nextVersion({
   required String pubspec,
   required Iterable<String> tags,

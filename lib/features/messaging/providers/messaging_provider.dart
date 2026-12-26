@@ -24,14 +24,12 @@ class MessagingProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
   
-  // Get messages for a duo
   Future<void> getMessages(String duoId) async {
     _setLoading(true);
     
     try {
       _messages = await _messagingService.getMessages(duoId);
       
-      // Setup real-time listener
       _setupRealTimeListener(duoId);
       
       notifyListeners();
@@ -42,7 +40,6 @@ class MessagingProvider extends ChangeNotifier {
     }
   }
   
-  // Send a message
   Future<bool> sendMessage(
     String duoId,
     String userId,
@@ -64,11 +61,9 @@ class MessagingProvider extends ChangeNotifier {
       final messageId = await _messagingService.sendMessage(duoId, message);
       
       if (messageId.isNotEmpty) {
-        // Check if message contains expense information
         final expenseInfo = _parseExpenseFromMessage(text);
         
         if (expenseInfo != null) {
-          // Create expense from message
           final expense = ExpenseModel(
             id: '',
             duoId: duoId,
@@ -84,7 +79,6 @@ class MessagingProvider extends ChangeNotifier {
           final expenseId = await _expenseService.addExpense(duoId, expense);
           
           if (expenseId.isNotEmpty) {
-            // Update message with expense reference
             final updatedMessage = message.copyWith(
               id: messageId,
               hasExpense: true,
@@ -107,7 +101,6 @@ class MessagingProvider extends ChangeNotifier {
     }
   }
   
-  // Delete a message
   Future<bool> deleteMessage(String duoId, String messageId) async {
     _setLoading(true);
     
@@ -129,27 +122,19 @@ class MessagingProvider extends ChangeNotifier {
     }
   }
   
-  // Parse expense information from message text
   Map<String, dynamic>? _parseExpenseFromMessage(String text) {
-    // Convert text to lowercase for case-insensitive comparison
     final lowercaseText = text.toLowerCase();
     
-    // Define patterns for different types of expense mentions
     final List<RegExp> expensePatterns = [
-      // Pattern: "Spent $X on Y"
       RegExp(r'(?:spent|paid|bought)\s+(?:[₹\$£€])?\s*(\d+(?:\.\d+)?)\s+(?:on|for)\s+(\w+[\s\w]*)', caseSensitive: false),
       
-      // Pattern: "$X for Y"
       RegExp(r'(?:[₹\$£€])?\s*(\d+(?:\.\d+)?)\s+(?:on|for)\s+(\w+[\s\w]*)', caseSensitive: false),
       
-      // Pattern: "Y expense $X"
       RegExp(r'(\w+[\s\w]*)\s+(?:expense|cost|bill|payment)\s+(?:is|was|of)?\s+(?:[₹\$£€])?\s*(\d+(?:\.\d+)?)', caseSensitive: false),
       
-      // Pattern: "Y for $X"
       RegExp(r'(\w+[\s\w]*)\s+for\s+(?:[₹\$£€])?\s*(\d+(?:\.\d+)?)', caseSensitive: false),
     ];
     
-    // Try each pattern
     for (final pattern in expensePatterns) {
       final match = pattern.firstMatch(lowercaseText);
       
@@ -157,24 +142,18 @@ class MessagingProvider extends ChangeNotifier {
         double amount;
         String category;
         
-        // Different patterns have different group order
         if (pattern.pattern.startsWith(r'(\w+')) {
-          // Category is first, amount is second
           category = match.group(1) ?? 'Other';
           amount = double.tryParse(match.group(2) ?? '0') ?? 0.0;
         } else {
-          // Amount is first, category is second
           amount = double.tryParse(match.group(1) ?? '0') ?? 0.0;
           category = match.group(2) ?? 'Other';
         }
         
-        // Skip if amount is zero
         if (amount <= 0) continue;
         
-        // Clean and capitalize the category
         category = category.trim();
         
-        // Map common categories to standard ones
         final standardCategory = _mapToStandardCategory(category);
         
         return {
@@ -188,12 +167,9 @@ class MessagingProvider extends ChangeNotifier {
     return null;
   }
   
-  // Map detected category text to standard categories
   String _mapToStandardCategory(String detectedCategory) {
-    // Convert to lowercase and remove trailing punctuation
     final normalized = detectedCategory.toLowerCase().replaceAll(RegExp(r'[,.!?]$'), '');
     
-    // Map of common terms to standard categories
     final Map<String, List<String>> categoryMapping = {
       'Food': ['food', 'lunch', 'dinner', 'breakfast', 'meal', 'restaurant', 'eating', 'eat', 'takeout', 'takeaway', 'groceries', 'grocery'],
       'Transportation': ['transport', 'uber', 'taxi', 'cab', 'ride', 'bus', 'train', 'metro', 'subway', 'travel', 'gas', 'petrol', 'fuel'],
@@ -205,7 +181,6 @@ class MessagingProvider extends ChangeNotifier {
       'Personal': ['haircut', 'salon', 'spa', 'massage', 'personal', 'self-care', 'beauty'],
     };
     
-    // Check if the normalized text contains any of the category keywords
     for (final entry in categoryMapping.entries) {
       for (final keyword in entry.value) {
         if (normalized.contains(keyword)) {
@@ -214,14 +189,12 @@ class MessagingProvider extends ChangeNotifier {
       }
     }
     
-    // If no match found, capitalize first letter of each word
     return normalized.split(' ').map((word) => 
       word.isNotEmpty 
         ? word[0].toUpperCase() + word.substring(1) 
         : '').join(' ');
   }
   
-  // Setup real-time listener for messages
   void _setupRealTimeListener(String duoId) {
     (_firestore ?? FirebaseFirestore.instance)
         .collection(AppConstants.collectionMessages)
@@ -239,7 +212,6 @@ class MessagingProvider extends ChangeNotifier {
     });
   }
   
-  // Helper methods
   void _setLoading(bool value) {
     _isLoading = value;
     notifyListeners();

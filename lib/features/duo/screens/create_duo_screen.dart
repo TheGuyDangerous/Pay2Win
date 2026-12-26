@@ -26,7 +26,6 @@ class _CreateDuoScreenState extends State<CreateDuoScreen> {
     _generateCode();
   }
 
-  // Generate a new code for the duo
   Future<void> _generateCode() async {
     setState(() {
       _isLoading = true;
@@ -55,7 +54,6 @@ class _CreateDuoScreenState extends State<CreateDuoScreen> {
     }
   }
 
-  // Create the duo with the generated code
   Future<void> _createDuo() async {
     if (_generatedCode == null) return;
     
@@ -94,7 +92,6 @@ class _CreateDuoScreenState extends State<CreateDuoScreen> {
     }
   }
 
-  // Share the generated code
   Future<void> _shareCode() async {
     if (_generatedCode == null) return;
     
@@ -112,10 +109,8 @@ class _CreateDuoScreenState extends State<CreateDuoScreen> {
       backgroundColor: AppColors.black,
       body: Stack(
         children: [
-          // Background
           const DotMatrixBackground(),
           
-          // Main content
           SafeArea(
             child: Center(
               child: SingleChildScrollView(
@@ -123,7 +118,6 @@ class _CreateDuoScreenState extends State<CreateDuoScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Icon
                     Container(
                       width: 80,
                       height: 80,
@@ -139,7 +133,6 @@ class _CreateDuoScreenState extends State<CreateDuoScreen> {
                     ),
                     const SizedBox(height: 24),
                     
-                    // Title
                     Text(
                       'CREATE A NEW DUO',
                       style: theme.textTheme.headlineSmall?.copyWith(
@@ -150,7 +143,6 @@ class _CreateDuoScreenState extends State<CreateDuoScreen> {
                     ),
                     const SizedBox(height: 16),
                     
-                    // Description
                     Text(
                       'Generate a unique code and share it with your friend to start saving together.',
                       style: theme.textTheme.bodyLarge?.copyWith(
@@ -160,7 +152,6 @@ class _CreateDuoScreenState extends State<CreateDuoScreen> {
                     ),
                     const SizedBox(height: 40),
                     
-                    // Generated code section
                     if (_isLoading)
                       const CircularProgressIndicator(color: AppColors.white)
                     else if (_generatedCode != null)
@@ -216,9 +207,7 @@ class _CreateDuoScreenState extends State<CreateDuoScreen> {
                       ),
                     const SizedBox(height: 40),
                     
-                    // Actions
                     if (_generatedCode != null) ...[
-                      // Share button
                       _buildButton(
                         icon: Icons.share,
                         text: 'SHARE CODE',
@@ -226,7 +215,6 @@ class _CreateDuoScreenState extends State<CreateDuoScreen> {
                       ),
                       const SizedBox(height: 16),
                       
-                      // Create button
                       _buildButton(
                         icon: Icons.check_circle_outline,
                         text: 'CREATE DUO',

@@ -32,13 +32,11 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     
-    // Determine colors based on theme and props
     final bgColor = backgroundColor ?? 
         (isOutlined ? Colors.transparent : theme.colorScheme.primary);
     final txtColor = textColor ?? 
         (isOutlined ? theme.colorScheme.primary : theme.colorScheme.onPrimary);
     
-    // Build the button content
     Widget buttonContent = isLoading
         ? SizedBox(
             width: 24,
@@ -68,7 +66,6 @@ class CustomButton extends StatelessWidget {
             ],
           );
     
-    // Build the button
     return SizedBox(
       width: width,
       height: height,

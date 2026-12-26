@@ -18,7 +18,6 @@ class ExpenseProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
   
-  // Get expenses for a duo
   Future<void> getExpenses(String duoId) async {
     _setLoading(true);
     
@@ -32,7 +31,6 @@ class ExpenseProvider extends ChangeNotifier {
     }
   }
   
-  // Get expenses by category
   Future<void> getExpensesByCategory(String duoId, String category) async {
     _setLoading(true);
     
@@ -46,7 +44,6 @@ class ExpenseProvider extends ChangeNotifier {
     }
   }
   
-  // Get expenses by date range
   Future<void> getExpensesByDateRange(
     String duoId,
     DateTime startDate,
@@ -68,7 +65,6 @@ class ExpenseProvider extends ChangeNotifier {
     }
   }
   
-  // Add a new expense
   Future<bool> addExpense(
     String duoId,
     String userId,
@@ -112,7 +108,6 @@ class ExpenseProvider extends ChangeNotifier {
     }
   }
   
-  // Update an existing expense
   Future<bool> updateExpense(
     String duoId,
     ExpenseModel expense,
@@ -142,7 +137,6 @@ class ExpenseProvider extends ChangeNotifier {
     }
   }
   
-  // Delete an expense
   Future<bool> deleteExpense(String duoId, String expenseId) async {
     _setLoading(true);
     
@@ -169,19 +163,16 @@ class ExpenseProvider extends ChangeNotifier {
     }
   }
   
-  // Set selected expense
   void setSelectedExpense(ExpenseModel expense) {
     _selectedExpense = expense;
     notifyListeners();
   }
   
-  // Clear selected expense
   void clearSelectedExpense() {
     _selectedExpense = null;
     notifyListeners();
   }
   
-  // Helper methods
   void _setLoading(bool value) {
     _isLoading = value;
     notifyListeners();

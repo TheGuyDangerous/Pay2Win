@@ -14,10 +14,8 @@ class DuoSelectorScreen extends StatelessWidget {
       backgroundColor: AppColors.black,
       body: Stack(
         children: [
-          // Background pattern
           const DotMatrixBackground(),
           
-          // Main content
           SafeArea(
             child: Center(
               child: Padding(
@@ -25,7 +23,6 @@ class DuoSelectorScreen extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Title
                     Text(
                       'FIND YOUR PARTNER',
                       style: theme.textTheme.headlineMedium?.copyWith(
@@ -36,7 +33,6 @@ class DuoSelectorScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     
-                    // Subtitle
                     Text(
                       'Save together, compete together',
                       style: theme.textTheme.bodyLarge?.copyWith(
@@ -47,7 +43,6 @@ class DuoSelectorScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 64),
                     
-                    // Create a new duo option
                     _buildOption(
                       context,
                       title: 'CREATE A NEW DUO',
@@ -59,7 +54,6 @@ class DuoSelectorScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
                     
-                    // Join existing duo option
                     _buildOption(
                       context,
                       title: 'JOIN AN EXISTING DUO',
@@ -72,7 +66,6 @@ class DuoSelectorScreen extends StatelessWidget {
                     
                     const Spacer(),
                     
-                    // Skip for now option
                     TextButton(
                       onPressed: () {
                         Navigator.pushReplacementNamed(context, AppConstants.routeHome);
@@ -156,7 +149,6 @@ class DuoSelectorScreen extends StatelessWidget {
   }
 }
 
-// Custom painter for dot matrix pattern
 class DotMatrixPainter extends CustomPainter {
   final Color dotColor;
   final double spacing;
