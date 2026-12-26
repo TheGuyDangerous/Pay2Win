@@ -67,7 +67,6 @@ void main() {
         (tester) async {
       app.isFirebaseInitialized = false;
       app.useMockData = true;
-      // No fakes: every Firebase getter throws, as it does in the app.
       await pumpScreen(tester, const SplashScreen());
 
       await tester.pump(const Duration(seconds: 2));

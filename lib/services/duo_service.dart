@@ -10,20 +10,15 @@ class DuoService {
 
   final FirebaseFirestore? _injectedFirestore;
 
-  // Looked up on use, not on creation: in demo mode Firebase is not
-  // initialized and FirebaseFirestore.instance throws.
   FirebaseFirestore get _firestore =>
       _injectedFirestore ?? FirebaseFirestore.instance;
   
-  // Get current duo for a user
   Future<DuoModel?> getCurrentDuo(String userId) async {
     try {
-      // Check if user has a duo in shared preferences
       final prefs = await SharedPreferences.getInstance();
       final duoId = prefs.getString(AppConstants.prefKeyDuo);
       
       if (duoId != null) {
-        // Get duo from Firestore
         final doc = await _firestore
             .collection(AppConstants.collectionDuos)
             .doc(duoId)
@@ -34,7 +29,6 @@ class DuoService {
         }
       }
       
-      // If no duo in shared preferences, check Firestore
       final querySnapshot = await _firestore
           .collection(AppConstants.collectionDuos)
           .where('user1Id', isEqualTo: userId)
@@ -45,13 +39,11 @@ class DuoService {
       if (querySnapshot.docs.isNotEmpty) {
         final duo = DuoModel.fromJson(querySnapshot.docs.first.data());
         
-        // Save duo ID to shared preferences
         await prefs.setString(AppConstants.prefKeyDuo, duo.id);
         
         return duo;
       }
       
-      // Check if user is user2
       final querySnapshot2 = await _firestore
           .collection(AppConstants.collectionDuos)
           .where('user2Id', isEqualTo: userId)
@@ -62,7 +54,6 @@ class DuoService {
       if (querySnapshot2.docs.isNotEmpty) {
         final duo = DuoModel.fromJson(querySnapshot2.docs.first.data());
         
-        // Save duo ID to shared preferences
         await prefs.setString(AppConstants.prefKeyDuo, duo.id);
         
         return duo;
@@ -74,7 +65,6 @@ class DuoService {
     }
   }
   
-  // Get partner data
   Future<UserModel> getPartnerData(String partnerId) async {
     try {
       final doc = await _firestore
@@ -92,21 +82,18 @@ class DuoService {
     }
   }
   
-  // Create a new duo
   Future<String> createDuo(String userId) async {
     try {
-      // Generate a unique duo code
       final duoCode = _generateDuoCode();
       
-      // Create duo document in Firestore
       final duoRef = _firestore.collection(AppConstants.collectionDuos).doc();
       
       final duo = {
         'id': duoRef.id,
         'user1Id': userId,
-        'user2Id': '', // Will be filled when someone joins
+        'user2Id': '',
         'createdAt': Timestamp.fromDate(DateTime.now()),
-        'isActive': false, // Will be set to true when someone joins
+        'isActive': false,
         'duoCode': duoCode,
       };
       
@@ -118,10 +105,8 @@ class DuoService {
     }
   }
   
-  // Join an existing duo
   Future<bool> joinDuo(String userId, String duoCode) async {
     try {
-      // Find duo with the given code
       final querySnapshot = await _firestore
           .collection(AppConstants.collectionDuos)
           .where('duoCode', isEqualTo: duoCode)
@@ -136,22 +121,19 @@ class DuoService {
       final duoDoc = querySnapshot.docs.first;
       final duoData = duoDoc.data();
       
-      // Check if user is trying to join their own duo
       if (duoData['user1Id'] == userId) {
         throw Exception('You cannot join your own duo');
       }
       
-      // Update duo with user2 and set to active
       await _firestore
           .collection(AppConstants.collectionDuos)
           .doc(duoData['id'])
           .update({
         'user2Id': userId,
         'isActive': true,
-        'duoCode': null, // Remove the code once joined
+        'duoCode': null,
       });
       
-      // Save duo ID to shared preferences
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(AppConstants.prefKeyDuo, duoData['id']);
       
@@ -161,7 +143,6 @@ class DuoService {
     }
   }
   
-  // Leave a duo
   Future<bool> leaveDuo(String userId, String duoId) async {
     try {
       final doc = await _firestore
@@ -175,18 +156,15 @@ class DuoService {
       
       final duoData = doc.data()!;
       
-      // Check if user is part of the duo
       if (duoData['user1Id'] != userId && duoData['user2Id'] != userId) {
         throw Exception('You are not part of this duo');
       }
       
-      // Delete the duo
       await _firestore
           .collection(AppConstants.collectionDuos)
           .doc(duoId)
           .delete();
       
-      // Remove duo ID from shared preferences
       final prefs = await SharedPreferences.getInstance();
       await prefs.remove(AppConstants.prefKeyDuo);
       
@@ -196,7 +174,6 @@ class DuoService {
     }
   }
   
-  // Generate a random duo code
   String _generateDuoCode() {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     final random = Random();
@@ -204,7 +181,6 @@ class DuoService {
     return List.generate(6, (index) => chars[random.nextInt(chars.length)]).join();
   }
   
-  // Get duo by ID
   Future<DuoModel> getDuoById(String duoId) async {
     try {
       final duoDoc = await _firestore.collection(AppConstants.collectionDuos).doc(duoId).get();
@@ -220,10 +196,8 @@ class DuoService {
     }
   }
   
-  // Get duo by user ID
   Future<DuoModel?> getDuoByUserId(String userId) async {
     try {
-      // Query duos where user1.userId or user2.userId equals userId
       final query1 = await _firestore
           .collection(AppConstants.collectionDuos)
           .where('user1.userId', isEqualTo: userId)
@@ -250,17 +224,14 @@ class DuoService {
     }
   }
   
-  // Delete duo
   Future<void> deleteDuo(String duoId) async {
     try {
-      // Get duo document
       final duoDoc = await _firestore.collection(AppConstants.collectionDuos).doc(duoId).get();
       
       if (!duoDoc.exists) {
         throw Exception('Duo not found');
       }
       
-      // Delete duo document
       await _firestore.collection(AppConstants.collectionDuos).doc(duoId).delete();
     } catch (e) {
       rethrow;

@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../models/user_model.dart';
 import '../../../services/auth_service.dart';
-import '../../../main.dart'; // Import for useMockData and GlobalProviderResets
+import '../../../main.dart';
 
 class AuthProvider extends ChangeNotifier {
   AuthProvider({AuthService? authService})
@@ -21,16 +21,13 @@ class AuthProvider extends ChangeNotifier {
   String? get error => _error;
   bool get isAuthenticated => _user != null;
   
-  // Initialize the provider
   Future<void> initialize() async {
     _setLoading(true);
     
     try {
-      // Check if user is already logged in
       final currentUser = _authService.currentUser;
       
       if (currentUser != null) {
-        // Get user data from Firestore
         _user = await _authService.getUserData(currentUser.uid);
       }
     } catch (e) {
@@ -40,7 +37,6 @@ class AuthProvider extends ChangeNotifier {
     }
   }
   
-  // Sign in with email and password
   Future<bool> signIn(String email, String password, [BuildContext? context]) async {
     _setLoading(true);
     _clearError();
@@ -51,13 +47,11 @@ class AuthProvider extends ChangeNotifier {
         password,
       );
       
-      // Get user data from Firestore
       try {
         _user = await _authService.getUserData(userCredential.user!.uid);
       } catch (firestoreError) {
         debugPrint('Error retrieving user data from Firestore: $firestoreError');
         
-        // Create a minimal user object with auth data if Firestore fails
         _user = UserModel(
           id: userCredential.user!.uid,
           email: email,
@@ -69,22 +63,17 @@ class AuthProvider extends ChangeNotifier {
           lastActive: DateTime.now(),
         );
         
-        // Non-fatal error, continue with login
         _setError('Signed in, but data retrieval is currently unavailable. Some features may be limited.');
       }
       
-      // Save user ID to shared preferences
       try {
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString(AppConstants.prefKeyUser, _user!.id);
       } catch (prefsError) {
         debugPrint('Error saving to shared preferences: $prefsError');
-        // Non-fatal error, continue
       }
       
-      // If context is provided and widget is still mounted, reset any existing data from previous users
       if (context != null && context.mounted) {
-        // Reset all providers to clear previous user data
         GlobalProviderResets.resetAllProviders(context);
       }
       
@@ -98,7 +87,6 @@ class AuthProvider extends ChangeNotifier {
     }
   }
   
-  // Register with email and password
   Future<bool> register(
     String email,
     String password,
@@ -124,17 +112,14 @@ class AuthProvider extends ChangeNotifier {
         debugPrint('User registered successfully with uid: ${userCredential.user?.uid}');
       } catch (authError) {
         debugPrint('Error in Firebase Auth registration: $authError');
-        // Rethrow authentication errors
         rethrow;
       }
       
       if (userCredential.user != null) {
         try {
-          // Try to get user data from Firestore
           _user = await _authService.getUserData(userCredential.user!.uid);
           debugPrint('User data retrieved: ${_user?.displayName}');
         } catch (firestoreError) {
-          // If Firestore fails, create a minimal user object with auth data
           debugPrint('Error retrieving user data from Firestore: $firestoreError');
           _user = UserModel(
             id: userCredential.user!.uid,
@@ -148,18 +133,15 @@ class AuthProvider extends ChangeNotifier {
           );
           debugPrint('Created minimal user object from auth data');
           
-          // Log but don't fail if Firestore is unavailable
           _setError('Account created, but data storage is currently unavailable. Some features may be limited.');
         }
         
-        // Save user ID to shared preferences
         try {
           final prefs = await SharedPreferences.getInstance();
           await prefs.setString(AppConstants.prefKeyUser, _user!.id);
           debugPrint('User ID saved to shared preferences');
         } catch (prefsError) {
           debugPrint('Error saving to shared preferences: $prefsError');
-          // Non-fatal error, continue
         }
         
         notifyListeners();
@@ -178,7 +160,6 @@ class AuthProvider extends ChangeNotifier {
     }
   }
   
-  // Sign out
   Future<bool> signOut(BuildContext context) async {
     _setLoading(true);
     _clearError();
@@ -186,10 +167,8 @@ class AuthProvider extends ChangeNotifier {
     try {
       await _authService.signOut();
       
-      // Clear local user data
       _user = null;
       
-      // Reset all providers to clear their data if widget is still mounted
       if (context.mounted) {
         GlobalProviderResets.resetAllProviders(context);
       }
@@ -204,18 +183,15 @@ class AuthProvider extends ChangeNotifier {
     }
   }
   
-  // Reset password
   Future<void> resetPassword(String email) async {
     _setLoading(true);
     _setError(null);
     
     try {
       if (useMockData) {
-        // Simulate network delay for mock data
         await Future.delayed(const Duration(seconds: 1));
         debugPrint('Mock password reset for email: $email');
       } else {
-        // Use Firebase Auth
         await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
       }
     } catch (e) {
@@ -226,7 +202,6 @@ class AuthProvider extends ChangeNotifier {
     }
   }
   
-  // Update user profile
   Future<bool> updateProfile(
     String displayName,
     double monthlySalary,
@@ -260,7 +235,6 @@ class AuthProvider extends ChangeNotifier {
     }
   }
   
-  // Update profile picture
   Future<bool> updateProfilePicture(String profilePictureUrl) async {
     _setLoading(true);
     _clearError();
@@ -270,19 +244,14 @@ class AuthProvider extends ChangeNotifier {
         throw Exception('User not authenticated');
       }
       
-      // If empty string is passed, treat it as removing the profile picture
       final String? finalUrl = profilePictureUrl.trim().isEmpty ? null : profilePictureUrl;
       
-      // Call the auth service to update the profile picture
       await _authService.updateProfilePicture(_user!.id, finalUrl);
       
-      // Update local user object
       _user = _user!.copyWith(profilePicture: finalUrl);
       
-      // Force update UI
       notifyListeners();
       
-      // Add a small delay and notify again to ensure UI updates
       await Future.delayed(const Duration(milliseconds: 100));
       notifyListeners();
       
@@ -295,7 +264,6 @@ class AuthProvider extends ChangeNotifier {
     }
   }
   
-  // Check if email is already in use
   Future<bool> isEmailInUse(String email) async {
     try {
       return await _authService.isEmailInUse(email);
@@ -305,7 +273,6 @@ class AuthProvider extends ChangeNotifier {
     }
   }
   
-  // Helper methods
   void _setLoading(bool value) {
     _isLoading = value;
     notifyListeners();
@@ -321,7 +288,6 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
   
-  // Public method to set user directly (useful for recovery when Firestore is down)
   void setUser(UserModel user) {
     _user = user;
     notifyListeners();

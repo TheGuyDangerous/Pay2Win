@@ -33,7 +33,6 @@ class ReportsProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
   
-  // Generate reports for a duo
   Future<void> generateReports(
     String duoId,
     UserModel user,
@@ -42,7 +41,6 @@ class ReportsProvider extends ChangeNotifier {
     _setLoading(true);
     
     try {
-      // Get all expenses for the current month
       final now = DateTime.now();
       final startOfMonth = DateTime(now.year, now.month, 1);
       
@@ -52,42 +50,36 @@ class ReportsProvider extends ChangeNotifier {
         now,
       );
       
-      // Generate daily comparison
       _dailyComparison = await _reportsService.generateDailyComparison(
         expenses,
         user.id,
         partner.id,
       );
       
-      // Generate weekly comparison
       _weeklyComparison = await _reportsService.generateWeeklyComparison(
         expenses,
         user.id,
         partner.id,
       );
       
-      // Generate monthly comparison
       _monthlyComparison = await _reportsService.generateMonthlyComparison(
         expenses,
         user.id,
         partner.id,
       );
       
-      // Generate category comparison
       _categoryComparison = await _reportsService.generateCategoryComparison(
         expenses,
         user.id,
         partner.id,
       );
       
-      // Calculate savings rate
       _savingsRate = _calculateSavingsRate(
         expenses,
         user,
         partner,
       );
       
-      // Determine current winner
       _determineWinner(
         expenses,
         user,
@@ -102,7 +94,6 @@ class ReportsProvider extends ChangeNotifier {
     }
   }
   
-  // Export reports as PDF
   Future<String?> exportReportsPDF(
     String duoId,
     UserModel user,
@@ -132,7 +123,6 @@ class ReportsProvider extends ChangeNotifier {
     }
   }
   
-  // Export data as CSV
   Future<String?> exportDataCSV(
     String duoId,
     DateTime startDate,
@@ -158,7 +148,6 @@ class ReportsProvider extends ChangeNotifier {
     }
   }
   
-  // Calculate savings rate
   Map<String, dynamic> _calculateSavingsRate(
     List<ExpenseModel> expenses,
     UserModel user,
@@ -168,7 +157,6 @@ class ReportsProvider extends ChangeNotifier {
     final daysInMonth = DateTime(now.year, now.month + 1, 0).day;
     final daysPassed = now.day;
     
-    // Calculate total expenses for each user
     final userExpenses = expenses
         .where((e) => e.userId == user.id)
         .fold(0.0, (sum, e) => sum + e.amount);
@@ -177,19 +165,15 @@ class ReportsProvider extends ChangeNotifier {
         .where((e) => e.userId == partner.id)
         .fold(0.0, (sum, e) => sum + e.amount);
     
-    // Calculate daily budget for each user
     final userDailyBudget = user.monthlySalary / daysInMonth;
     final partnerDailyBudget = partner.monthlySalary / daysInMonth;
     
-    // Calculate expected spending so far
     final userExpectedSpending = userDailyBudget * daysPassed;
     final partnerExpectedSpending = partnerDailyBudget * daysPassed;
     
-    // Calculate savings
     final userSavings = userExpectedSpending - userExpenses;
     final partnerSavings = partnerExpectedSpending - partnerExpenses;
     
-    // Calculate savings rate
     final userSavingsRate = (userSavings / userExpectedSpending) * 100;
     final partnerSavingsRate = (partnerSavings / partnerExpectedSpending) * 100;
     
@@ -209,7 +193,6 @@ class ReportsProvider extends ChangeNotifier {
     };
   }
   
-  // Determine the current winner
   void _determineWinner(
     List<ExpenseModel> expenses,
     UserModel user,
@@ -228,11 +211,9 @@ class ReportsProvider extends ChangeNotifier {
       _userWinStreak = 0;
     } else {
       _currentWinner = 'tie';
-      // Streaks remain unchanged in case of a tie
     }
   }
   
-  // Helper methods
   void _setLoading(bool value) {
     _isLoading = value;
     notifyListeners();

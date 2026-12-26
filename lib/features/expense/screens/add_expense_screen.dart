@@ -84,7 +84,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     if (picked != null && picked != _selectedDate) {
       setState(() {
         _selectedDate = picked;
-        // No need to update a controller as we're directly displaying the formatted date in the UI
       });
     }
   }
@@ -123,7 +122,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     if (picked != null && picked != _selectedTime) {
       setState(() {
         _selectedTime = picked;
-        // Update the date to include the new time
         _selectedDate = DateTime(
           _selectedDate.year,
           _selectedDate.month,
@@ -154,7 +152,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     if (_receiptImage == null) return null;
     
     try {
-      // Skip actual upload if using mock data
       if (useMockData) {
         debugPrint('Mock image upload for: ${_receiptImage!.path}');
         return 'https://example.com/receipts/$userId/$expenseId.jpg';
@@ -163,29 +160,18 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
       final String fileName = '${DateTime.now().millisecondsSinceEpoch}_${path.basename(_receiptImage!.path)}';
       final String storagePath = 'receipts/$userId/$fileName';
       
-      // Create reference to the file location in Firebase Storage
       final storageRef = FirebaseStorage.instance.ref().child(storagePath);
       
-      // Upload the file
       final uploadTask = storageRef.putFile(_receiptImage!);
       
-      // Show upload progress if needed
-      // uploadTask.snapshotEvents.listen((TaskSnapshot snapshot) {
-      //   final progress = snapshot.bytesTransferred / snapshot.totalBytes;
-      //   print('Upload progress: $progress');
-      // });
-      
-      // Wait for upload to complete
       await uploadTask.whenComplete(() => debugPrint('Receipt upload complete'));
       
-      // Get download URL
       final String downloadUrl = await storageRef.getDownloadURL();
       debugPrint('Receipt uploaded: $downloadUrl');
       
       return downloadUrl;
     } catch (e) {
         debugPrint('Error uploading receipt: $e');
-      // Return null on error, but don't fail the whole expense creation
       return null;
     }
   }
@@ -201,7 +187,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     final expenseProvider = Provider.of<ExpenseProvider>(context, listen: false);
     final duoProvider = Provider.of<DuoProvider>(context, listen: false);
 
-    // Create a DateTime that combines the selected date and time
     final timestamp = DateTime(
       _selectedDate.year,
       _selectedDate.month,
@@ -211,7 +196,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     );
 
     try {
-      // Get the current duo ID from the DuoProvider
       final currentDuo = duoProvider.currentDuo;
       if (currentDuo == null) {
         throw Exception('No active duo found. Please join or create a duo first.');
@@ -221,7 +205,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
         throw Exception('User not authenticated');
       }
 
-      // Upload receipt if it exists
       String? receiptUrl;
       if (_receiptImage != null) {
         receiptUrl = await _uploadReceipt(authProvider.user!.id, "temp_id");
@@ -278,7 +261,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
       ),
       body: Stack(
         children: [
-          // Dot matrix pattern background
           Positioned.fill(
             child: CustomPaint(
               painter: DotMatrixPainter(
@@ -296,7 +278,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Amount field
                     Text(
                       'AMOUNT',
                       style: TextStyle(
@@ -324,7 +305,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     ),
                     const SizedBox(height: 16),
                     
-                    // Category selector
                     Text(
                       'CATEGORY',
                       style: TextStyle(
@@ -372,10 +352,8 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     ),
                     const SizedBox(height: 16),
                     
-                    // Date and Time pickers
                     Row(
                       children: [
-                        // Date picker
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -425,7 +403,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                           ),
                         ),
                         const SizedBox(width: 16),
-                        // Time picker
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -478,7 +455,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     ),
                     const SizedBox(height: 16),
                     
-                    // Description field
                     Text(
                       'DESCRIPTION',
                       style: TextStyle(
@@ -502,7 +478,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     ),
                     const SizedBox(height: 16),
                     
-                    // Payment method selector
                     Text(
                       'PAYMENT METHOD',
                       style: TextStyle(
@@ -550,7 +525,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     ),
                     const SizedBox(height: 16),
                     
-                    // Receipt image selector
                     Text(
                       'RECEIPT (OPTIONAL)',
                       style: TextStyle(
@@ -602,7 +576,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     ),
                     const SizedBox(height: 24),
                     
-                    // Submit button
                     CustomButton(
                       text: 'ADD EXPENSE',
                       onPressed: () {
@@ -623,7 +596,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   }
 }
 
-// Custom painter for dot matrix pattern
 class DotMatrixPainter extends CustomPainter {
   final Color dotColor;
   final double spacing;

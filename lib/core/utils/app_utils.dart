@@ -6,13 +6,11 @@ import 'package:uuid/uuid.dart';
 import '../constants/app_constants.dart';
 
 class AppUtils {
-  // Generate a unique ID
   static String generateUniqueId() {
     const uuid = Uuid();
     return uuid.v4();
   }
   
-  // Format currency
   static String formatCurrency(double amount, {String symbol = '₹'}) {
     final formatter = NumberFormat.currency(
       symbol: symbol,
@@ -21,19 +19,16 @@ class AppUtils {
     return formatter.format(amount);
   }
   
-  // Format date
   static String formatDate(DateTime date, {String format = 'MMM dd, yyyy'}) {
     final formatter = DateFormat(format);
     return formatter.format(date);
   }
   
-  // Format time
   static String formatTime(DateTime time, {String format = 'hh:mm a'}) {
     final formatter = DateFormat(format);
     return formatter.format(time);
   }
   
-  // Calculate daily budget based on monthly salary
   static double calculateDailyBudget(double monthlySalary) {
     final daysInMonth = DateTime(
       DateTime.now().year,
@@ -44,14 +39,12 @@ class AppUtils {
     return monthlySalary / daysInMonth;
   }
   
-  // Calculate savings percentage
   static double calculateSavingsPercentage(double spent, double budget) {
     if (budget <= 0) return 0;
     final savings = budget - spent;
     return (savings / budget) * 100;
   }
   
-  // Generate a random duo code
   static String generateDuoCode() {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     final random = Random();
@@ -61,7 +54,6 @@ class AppUtils {
     ).join();
   }
   
-  // Show a snackbar
   static void showSnackBar(BuildContext context, String message, {bool isError = false}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -72,7 +64,6 @@ class AppUtils {
     );
   }
   
-  // Show a loading dialog
   static void showLoadingDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -83,12 +74,10 @@ class AppUtils {
     );
   }
   
-  // Dismiss the current dialog
   static void dismissDialog(BuildContext context) {
     Navigator.of(context).pop();
   }
   
-  // Check if the device is connected to the internet
   static Future<bool> hasInternetConnection() async {
     try {
       final result = await InternetAddress.lookup('google.com');
@@ -98,9 +87,7 @@ class AppUtils {
     }
   }
   
-  // Parse expense from message text
   static Map<String, dynamic>? parseExpenseFromMessage(String message) {
-    // Simple regex pattern to extract amount and category
     final amountRegex = RegExp(r'(?:spent|paid|bought|cost|₹|Rs|INR)\s*(\d+(?:\.\d+)?)');
     final categoryRegex = RegExp(
       r'(?:on|for)\s+(food|transportation|entertainment|shopping|utilities|housing|health|education|personal)',
@@ -126,7 +113,6 @@ class AppUtils {
   }
 }
 
-// Extension to capitalize the first letter of a string
 extension StringExtension on String {
   String capitalize() {
     return '${this[0].toUpperCase()}${substring(1).toLowerCase()}';

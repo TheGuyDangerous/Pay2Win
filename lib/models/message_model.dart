@@ -75,7 +75,6 @@ class MessageModel {
     );
   }
   
-  // Helper method to check if message is from today
   bool get isToday {
     final now = DateTime.now();
     return timestamp.year == now.year &&
@@ -83,14 +82,12 @@ class MessageModel {
         timestamp.day == now.day;
   }
   
-  // Helper method to format time for display
   String get formattedTime {
     final hour = timestamp.hour.toString().padLeft(2, '0');
     final minute = timestamp.minute.toString().padLeft(2, '0');
     return '$hour:$minute';
   }
   
-  // Helper method to format date for display
   String get formattedDate {
     final now = DateTime.now();
     final yesterday = now.subtract(const Duration(days: 1));

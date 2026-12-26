@@ -7,12 +7,9 @@ class MessagingService {
 
   final FirebaseFirestore? _injectedFirestore;
 
-  // Looked up on use, not on creation: in demo mode Firebase is not
-  // initialized and FirebaseFirestore.instance throws.
   FirebaseFirestore get _firestore =>
       _injectedFirestore ?? FirebaseFirestore.instance;
   
-  // Get messages for a duo
   Future<List<MessageModel>> getMessages(String duoId) async {
     try {
       final querySnapshot = await _firestore
@@ -31,7 +28,6 @@ class MessagingService {
     }
   }
   
-  // Send a message
   Future<String> sendMessage(String duoId, MessageModel message) async {
     try {
       final docRef = _firestore
@@ -50,7 +46,6 @@ class MessagingService {
     }
   }
   
-  // Update a message
   Future<bool> updateMessage(String duoId, MessageModel message) async {
     try {
       await _firestore
@@ -66,7 +61,6 @@ class MessagingService {
     }
   }
   
-  // Delete a message
   Future<bool> deleteMessage(String duoId, String messageId) async {
     try {
       await _firestore

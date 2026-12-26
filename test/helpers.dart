@@ -18,7 +18,6 @@ import 'package:provider/provider.dart';
 
 const duoId = 'duo1';
 
-/// An account server that refuses every sign-in.
 class RejectingAuth extends MockFirebaseAuth {
   @override
   Future<UserCredential> signInWithEmailAndPassword({
@@ -62,7 +61,6 @@ MockFirebaseAuth signedInAuth() => MockFirebaseAuth(
       mockUser: MockUser(uid: 'u1', email: 'u1@example.com'),
     );
 
-/// Stores two users, u1 (Asha) and u2 (Ravi), who share the duo [duoId].
 Future<FakeFirebaseFirestore> firestoreWithDuo() async {
   final firestore = FakeFirebaseFirestore();
   final users = firestore.collection('users');
@@ -81,9 +79,6 @@ Future<FakeFirebaseFirestore> firestoreWithDuo() async {
   return firestore;
 }
 
-/// Shows [screen] with the app's providers on top of [auth] and [firestore].
-///
-/// Pushing any named route shows a page with the name of that route.
 Future<void> pumpScreen(
   WidgetTester tester,
   Widget screen, {

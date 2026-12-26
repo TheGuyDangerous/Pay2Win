@@ -21,12 +21,10 @@ class DuoProvider extends ChangeNotifier {
   String? get generatedCode => _generatedCode;
   bool get hasDuo => _currentDuo != null;
   
-  // Load current duo from preferences
   Future<void> initialize() async {
     _setLoading(true);
     
     try {
-      // Clear any existing duo data first to prevent data from previous user
       _currentDuo = null;
       _generatedCode = null;
       
@@ -43,7 +41,6 @@ class DuoProvider extends ChangeNotifier {
     }
   }
   
-  // Generate a unique code for creating a duo
   Future<String> generateCode() async {
     _setLoading(true);
     
@@ -59,7 +56,6 @@ class DuoProvider extends ChangeNotifier {
     }
   }
   
-  // Create a new duo with the generated code
   Future<bool> createDuo(String userId, String userName) async {
     if (_generatedCode == null) {
       await generateCode();
@@ -74,7 +70,6 @@ class DuoProvider extends ChangeNotifier {
         _generatedCode!,
       );
       
-      // Save duo ID to shared preferences
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(AppConstants.prefKeyDuo, _currentDuo!.id);
       
@@ -88,14 +83,12 @@ class DuoProvider extends ChangeNotifier {
     }
   }
   
-  // Join an existing duo with a code
   Future<bool> joinDuo(String userId, String userName, String code) async {
     _setLoading(true);
     
     try {
       _currentDuo = await _duoService.joinDuo(userId, userName, code);
       
-      // Save duo ID to shared preferences
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(AppConstants.prefKeyDuo, _currentDuo!.id);
       
@@ -109,7 +102,6 @@ class DuoProvider extends ChangeNotifier {
     }
   }
   
-  // Leave current duo
   Future<bool> leaveDuo() async {
     if (_currentDuo == null) return false;
     
@@ -118,7 +110,6 @@ class DuoProvider extends ChangeNotifier {
     try {
       await _duoService.leaveDuo(_currentDuo!.id);
       
-      // Remove duo ID from shared preferences
       final prefs = await SharedPreferences.getInstance();
       await prefs.remove(AppConstants.prefKeyDuo);
       
@@ -133,7 +124,6 @@ class DuoProvider extends ChangeNotifier {
     }
   }
   
-  // Check if a code is valid
   Future<bool> isCodeValid(String code) async {
     _setLoading(true);
     
@@ -148,7 +138,6 @@ class DuoProvider extends ChangeNotifier {
     }
   }
   
-  // Helper methods
   void _setLoading(bool value) {
     _isLoading = value;
     notifyListeners();
@@ -164,12 +153,10 @@ class DuoProvider extends ChangeNotifier {
     notifyListeners();
   }
   
-  // Clear current duo data
   Future<void> clearDuo() async {
     _currentDuo = null;
     _generatedCode = null;
     
-    // Remove duo ID from shared preferences
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.remove(AppConstants.prefKeyDuo);

@@ -77,7 +77,6 @@ class ExpenseModel {
     );
   }
   
-  // Helper method to check if expense is from today
   bool get isToday {
     final now = DateTime.now();
     return timestamp.year == now.year &&
@@ -85,7 +84,6 @@ class ExpenseModel {
         timestamp.day == now.day;
   }
   
-  // Helper method to check if expense is from this week
   bool get isThisWeek {
     final now = DateTime.now();
     final startOfWeek = now.subtract(Duration(days: now.weekday - 1));
@@ -95,7 +93,6 @@ class ExpenseModel {
         timestamp.isBefore(endOfWeek.add(const Duration(days: 1)));
   }
   
-  // Helper method to check if expense is from this month
   bool get isThisMonth {
     final now = DateTime.now();
     return timestamp.year == now.year && timestamp.month == now.month;

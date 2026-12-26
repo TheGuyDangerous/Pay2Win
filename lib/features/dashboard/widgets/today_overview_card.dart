@@ -21,11 +21,9 @@ class TodayOverviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Calculate percentages
     final user1Percentage = (user1SpentToday / user1DailyBudget).clamp(0.0, 1.0);
     final user2Percentage = (user2SpentToday / user2DailyBudget).clamp(0.0, 1.0);
     
-    // Calculate savings
     final user1Savings = user1DailyBudget - user1SpentToday;
     final user2Savings = user2DailyBudget - user2SpentToday;
     final savingsDifference = (user1Savings - user2Savings).abs();
@@ -46,7 +44,6 @@ class TodayOverviewCard extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            // Dot matrix pattern background
             Positioned.fill(
               child: CustomPaint(
                 painter: DotMatrixPainter(
@@ -59,10 +56,8 @@ class TodayOverviewCard extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  // Users comparison row
                   Row(
                     children: [
-                      // User 1
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,14 +96,12 @@ class TodayOverviewCard extends StatelessWidget {
                         ),
                       ),
                       
-                      // Divider
                       Container(
                         height: 60,
                         width: 1,
                         color: borderColor.withOpacity(0.2),
                       ),
                       
-                      // User 2
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
@@ -154,11 +147,9 @@ class TodayOverviewCard extends StatelessWidget {
                   
                   const SizedBox(height: 24),
                   
-                  // Progress bars
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // User 1 progress
                       Row(
                         children: [
                           SizedBox(
@@ -178,7 +169,6 @@ class TodayOverviewCard extends StatelessWidget {
                           Expanded(
                             child: Stack(
                               children: [
-                                // Background track with dot matrix pattern
                                 Container(
                                   height: 8,
                                   decoration: BoxDecoration(
@@ -193,7 +183,6 @@ class TodayOverviewCard extends StatelessWidget {
                                     size: const Size.fromHeight(8),
                                   ),
                                 ),
-                                // Foreground progress
                                 Container(
                                   height: 8,
                                   width: MediaQuery.of(context).size.width * 0.6 * user1Percentage,
@@ -219,7 +208,6 @@ class TodayOverviewCard extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 12),
-                      // User 2 progress
                       Row(
                         children: [
                           SizedBox(
@@ -239,7 +227,6 @@ class TodayOverviewCard extends StatelessWidget {
                           Expanded(
                             child: Stack(
                               children: [
-                                // Background track with dot matrix pattern
                                 Container(
                                   height: 8,
                                   decoration: BoxDecoration(
@@ -254,7 +241,6 @@ class TodayOverviewCard extends StatelessWidget {
                                     size: const Size.fromHeight(8),
                                   ),
                                 ),
-                                // Foreground progress
                                 Container(
                                   height: 8,
                                   width: MediaQuery.of(context).size.width * 0.6 * user2Percentage,
@@ -284,7 +270,6 @@ class TodayOverviewCard extends StatelessWidget {
                   
                   const SizedBox(height: 24),
                   
-                  // Daily saving badge
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(12),
@@ -329,7 +314,6 @@ class TodayOverviewCard extends StatelessWidget {
   }
 }
 
-// Custom painter for dot matrix pattern
 class DotMatrixPainter extends CustomPainter {
   final Color dotColor;
   final double spacing;

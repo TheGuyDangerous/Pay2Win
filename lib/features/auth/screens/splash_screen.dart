@@ -5,8 +5,8 @@ import 'package:firebase_auth/firebase_auth.dart' hide AuthProvider;
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/colors.dart';
 import '../providers/auth_provider.dart';
-import '../../../main.dart'; // Import to access Firebase initialization status
-import '../../../models/user_model.dart'; // Correct path to UserModel
+import '../../../main.dart';
+import '../../../models/user_model.dart';
 import '../../../features/duo/providers/duo_provider.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -53,12 +53,10 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     
     if (!mounted) return;
     
-    // Check if Firebase is initialized
     if (!isFirebaseInitialized) {
       setState(() {
         _showFirebaseError = true;
       });
-      // Still continue with app flow after a delay
       await Future.delayed(const Duration(seconds: 3));
       if (!mounted) return;
     }
@@ -70,24 +68,21 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     } catch (e) {
       debugPrint('Error initializing auth provider: $e');
       
-      // If we have a current Firebase user but Firestore failed, create a minimal user
       final currentUser = FirebaseAuth.instance.currentUser;
       if (currentUser != null) {
         debugPrint('Firebase user exists despite Firestore error, creating minimal user');
         
-        // Create a minimal user from Firebase Auth data
         final minimalUser = UserModel(
           id: currentUser.uid,
           email: currentUser.email ?? 'unknown@email.com',
           displayName: currentUser.displayName ?? 'User',
           profilePicture: currentUser.photoURL,
-          monthlySalary: 0,  // Default
-          savingGoals: [],   // Empty list
+          monthlySalary: 0,
+          savingGoals: [],
           createdAt: DateTime.now(),
           lastActive: DateTime.now(),
         );
         
-        // Set the user in the provider
         authProvider.setUser(minimalUser);
       }
     }
@@ -97,32 +92,26 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     
     if (!mounted) return;
     
-    // Even if auth initialization failed but we have a saved user ID, try to navigate to home
     final savedUserId = prefs.getString(AppConstants.prefKeyUser);
     if (authProvider.isAuthenticated || (savedUserId != null && savedUserId.isNotEmpty)) {
       debugPrint('User is authenticated or has saved ID');
       
-      // Check if the user has an active duo
       final duoProvider = Provider.of<DuoProvider>(context, listen: false);
       
       try {
-        // Initialize duo provider to load any existing duo
         await duoProvider.initialize();
         
         if (duoProvider.hasDuo) {
-          // User has a duo, go to home screen
           debugPrint('User has an active duo, going to home screen');
           if (!mounted) return;
           Navigator.of(context).pushReplacementNamed(AppConstants.routeHome);
         } else {
-          // User doesn't have a duo, go to duo selector
           debugPrint('User needs to create or join a duo');
           if (!mounted) return;
           Navigator.of(context).pushReplacementNamed(AppConstants.routeDuoSelector);
         }
       } catch (e) {
         debugPrint('Error checking duo status: $e');
-        // In case of error, default to duo selector
         if (!mounted) return;
         Navigator.of(context).pushReplacementNamed(AppConstants.routeDuoSelector);
       }
@@ -147,7 +136,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Logo
               Container(
                 width: 120,
                 height: 120,
@@ -168,7 +156,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 ),
               ),
               const SizedBox(height: 24),
-              // App name
               const Text(
                 AppConstants.appName,
                 style: TextStyle(
@@ -179,7 +166,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 ),
               ),
               const SizedBox(height: 8),
-              // Tagline
               const Text(
                 AppConstants.appTagline,
                 style: TextStyle(
@@ -189,7 +175,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 ),
               ),
               const SizedBox(height: 48),
-              // Loading indicator or error message
               if (_showFirebaseError)
                 Column(
                   children: [

@@ -123,7 +123,6 @@ void main() {
   });
 
   group('MessagingProvider', () {
-    // text: (amount, category)
     const expenses = {
       'Spent ₹250 on lunch': (250.0, 'Food'),
       'paid 99.50 for uber home': (99.5, 'Transportation'),
@@ -174,7 +173,6 @@ void main() {
       await service.addExpense(duoId,
           testExpense(userId: 'u2', amount: spent2, timestamp: monthStart));
       final provider = ReportsProvider(expenseService: service);
-      // A budget of 100 a day for both.
       final salary = 100.0 * daysInMonth;
       await provider.generateReports(duoId, testUser('u1', salary: salary),
           testUser('u2', salary: salary));

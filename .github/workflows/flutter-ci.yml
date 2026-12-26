@@ -1,10 +1,5 @@
 name: Flutter CI/CD
 
-# Pull requests: check and build everything.
-# Pushes to main (and manual runs on it): the same, then a GitHub release with
-# the APKs and the IPA.
-# Put [skip ci] in a commit message to push to main without a release.
-
 on:
   push:
     branches: [main]
@@ -12,7 +7,6 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Runs on main wait for each other, so every release sees the previous version.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -71,8 +65,6 @@ jobs:
           channel: stable
           flutter-version: 3.44.8
           cache: true
-      # A release always continues from the versions that main and the tags have
-      # now. A pull request computes from its own pubspec, only to name its files.
       - name: Compute the next version
         id: next
         run: |
@@ -136,7 +128,6 @@ jobs:
   ios:
     name: iOS build (unsigned)
     needs: version
-    # A fixed image instead of macos-latest, so that Xcode does not change by itself.
     runs-on: macos-26
     timeout-minutes: 60
     env:

@@ -158,7 +158,6 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
       ),
       body: Stack(
         children: [
-          // Dot matrix pattern background
           Positioned.fill(
             child: CustomPaint(
               painter: DotMatrixPainter(
@@ -173,7 +172,6 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Amount
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(24.0),
@@ -222,7 +220,6 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
                   ),
                   const SizedBox(height: 24),
 
-                  // Date and Time
                   _buildDetailRow(
                     Icons.calendar_today_outlined,
                     'DATE',
@@ -240,7 +237,6 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  // Payment Method
                   _buildDetailRow(
                     Icons.payment_outlined,
                     'PAYMENT METHOD',
@@ -250,7 +246,6 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
                   ),
                   const SizedBox(height: 24),
 
-                  // Description
                   Text(
                     'DESCRIPTION',
                     style: TextStyle(
@@ -280,7 +275,6 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
                     ),
                   ),
                   
-                  // Receipt Image
                   if (expense.receiptUrl != null) ...[
                     const SizedBox(height: 24),
                     Text(
@@ -351,13 +345,10 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
                   
                   const SizedBox(height: 32),
                   
-                  // Edit button
                   if (isCurrentUserExpense)
                     CustomButton(
                       text: 'EDIT EXPENSE',
                       onPressed: () {
-                        // Navigate to edit expense screen
-                        // This will be implemented in a future update
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text('Edit feature coming soon'),
@@ -370,7 +361,6 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
                   if (isCurrentUserExpense)
                     const SizedBox(height: 16),
                   
-                  // Delete button
                   if (isCurrentUserExpense)
                     CustomButton(
                       text: 'DELETE EXPENSE',
@@ -427,7 +417,6 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
   }
 }
 
-// Custom painter for dot matrix pattern
 class DotMatrixPainter extends CustomPainter {
   final Color dotColor;
   final double spacing;

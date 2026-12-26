@@ -49,7 +49,6 @@ class DuoModel {
     };
   }
   
-  // Create a copy of the duo with updated fields
   DuoModel copyWith({
     String? id,
     String? code,
@@ -72,10 +71,8 @@ class DuoModel {
     );
   }
   
-  // Check if the duo is complete (has both users)
   bool get isComplete => user2Id != null && user2Name != null;
   
-  // Get the partner ID for the given user
   String? getPartnerId(String userId) {
     if (userId == user1Id) {
       return user2Id;
@@ -85,7 +82,6 @@ class DuoModel {
     return null;
   }
   
-  // Get the partner name for the given user
   String? getPartnerName(String userId) {
     if (userId == user1Id) {
       return user2Name;

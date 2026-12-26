@@ -75,10 +75,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   
   bool _validateCurrentStep() {
     if (_currentStep == 0) {
-      // Validate account fields
       return _formKey.currentState?.validate() ?? false;
     } else if (_currentStep == 1) {
-      // Validate salary field
       return _formKey.currentState?.validate() ?? false;
     }
     return true;
@@ -86,7 +84,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   
   void _goToSavingGoalsScreen() {
     if (_validateCurrentStep()) {
-      // Prepare user data for next screen
       final userData = {
         'email': _emailController.text,
         'password': _passwordController.text,
@@ -94,7 +91,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         'monthlySalary': _salaryController.text,
       };
       
-      // Navigate to SavingGoalsScreen
       Navigator.of(context).push(
         MaterialPageRoute(
           builder: (context) => SavingGoalsScreen(userData: userData),
@@ -161,7 +157,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
           key: _formKey,
           child: Column(
             children: [
-              // Stepper indicator
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Row(
@@ -183,7 +178,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
               ),
               
-              // Step title
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Text(
@@ -204,7 +198,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 8),
               
-              // Step subtitle
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Text(
@@ -224,7 +217,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 24),
               
-              // Step content
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -232,7 +224,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
               ),
               
-              // Bottom buttons
               Padding(
                 padding: const EdgeInsets.all(24),
                 child: _currentStep < 2
@@ -270,7 +261,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Name field
         CustomTextField(
           controller: _nameController,
           labelText: 'Full Name',
@@ -282,7 +272,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         const SizedBox(height: 16),
         
-        // Email field
         CustomTextField(
           controller: _emailController,
           labelText: 'Email',
@@ -293,7 +282,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         const SizedBox(height: 16),
         
-        // Password field
         CustomTextField(
           controller: _passwordController,
           labelText: 'Password',
@@ -316,7 +304,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         const SizedBox(height: 16),
         
-        // Confirm password field
         CustomTextField(
           controller: _confirmPasswordController,
           labelText: 'Confirm Password',
@@ -353,7 +340,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Salary field
         CustomTextField(
           controller: _salaryController,
           labelText: 'Monthly Salary',
@@ -364,7 +350,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         const SizedBox(height: 24),
         
-        // Salary info
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -437,7 +422,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         const SizedBox(height: 16),
         
-        // Goals grid
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -507,7 +491,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         const SizedBox(height: 24),
         
-        // Custom goal input
         CustomTextField(
           controller: _customGoalController,
           labelText: 'Add Custom Goal',

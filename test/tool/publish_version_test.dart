@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Runs tool/publish_version.sh in a clone of a local repository.
 void main() {
   final script = File('tool/publish_version.sh').absolute.path;
   late Directory folder;
@@ -29,7 +28,6 @@ void main() {
 
   void publish(String name, int build) => run('bash', [script, name, '$build']);
 
-  /// Commits [version] to main from another clone, as a merge would.
   void pushVersion(String version) {
     git('pull -q origin main', directory: 'other');
     File('${folder.path}/other/pubspec.yaml')

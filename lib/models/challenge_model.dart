@@ -7,8 +7,8 @@ class ChallengeModel {
   final String createdBy;
   final DateTime startDate;
   final DateTime endDate;
-  final String status; // 'active', 'completed', 'failed'
-  final Map<String, bool> participants; // userId: hasCompleted
+  final String status;
+  final Map<String, bool> participants;
   
   ChallengeModel({
     required this.id,
@@ -21,7 +21,6 @@ class ChallengeModel {
     required this.participants,
   });
   
-  // Create a copy of the challenge with updated fields
   ChallengeModel copyWith({
     String? id,
     String? title,
@@ -44,7 +43,6 @@ class ChallengeModel {
     );
   }
   
-  // Convert challenge to JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -58,7 +56,6 @@ class ChallengeModel {
     };
   }
   
-  // Create challenge from JSON
   factory ChallengeModel.fromJson(Map<String, dynamic> json) {
     return ChallengeModel(
       id: json['id'] as String,
@@ -72,7 +69,6 @@ class ChallengeModel {
     );
   }
   
-  // Create empty challenge
   factory ChallengeModel.empty() {
     return ChallengeModel(
       id: '',
@@ -86,46 +82,37 @@ class ChallengeModel {
     );
   }
   
-  // Helper method to check if challenge is active
   bool get isActive => status == 'active';
   
-  // Helper method to check if challenge is completed
   bool get isCompleted => status == 'completed';
   
-  // Helper method to check if challenge is failed
   bool get isFailed => status == 'failed';
   
-  // Helper method to check if challenge is in progress
   bool get isInProgress {
     final now = DateTime.now();
     return isActive && now.isAfter(startDate) && now.isBefore(endDate);
   }
   
-  // Helper method to check if challenge is upcoming
   bool get isUpcoming {
     final now = DateTime.now();
     return isActive && now.isBefore(startDate);
   }
   
-  // Helper method to check if challenge is expired
   bool get isExpired {
     final now = DateTime.now();
     return isActive && now.isAfter(endDate);
   }
   
-  // Helper method to get duration in days
   int get durationInDays {
     return endDate.difference(startDate).inDays;
   }
   
-  // Helper method to get remaining days
   int get remainingDays {
     final now = DateTime.now();
     if (now.isAfter(endDate)) return 0;
     return endDate.difference(now).inDays;
   }
   
-  // Helper method to get progress percentage
   double get progressPercentage {
     final now = DateTime.now();
     if (now.isBefore(startDate)) return 0;

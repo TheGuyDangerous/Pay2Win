@@ -7,12 +7,9 @@ class ChallengeService {
 
   final FirebaseFirestore? _injectedFirestore;
 
-  // Looked up on use, not on creation: in demo mode Firebase is not
-  // initialized and FirebaseFirestore.instance throws.
   FirebaseFirestore get _firestore =>
       _injectedFirestore ?? FirebaseFirestore.instance;
   
-  // Get all challenges for a duo
   Future<List<ChallengeModel>> getChallenges(String duoId) async {
     try {
       final querySnapshot = await _firestore
@@ -30,7 +27,6 @@ class ChallengeService {
     }
   }
   
-  // Get active challenges
   Future<List<ChallengeModel>> getActiveChallenges(String duoId) async {
     try {
       final querySnapshot = await _firestore
@@ -49,7 +45,6 @@ class ChallengeService {
     }
   }
   
-  // Get completed challenges
   Future<List<ChallengeModel>> getCompletedChallenges(String duoId) async {
     try {
       final querySnapshot = await _firestore
@@ -68,7 +63,6 @@ class ChallengeService {
     }
   }
   
-  // Create a new challenge
   Future<String> createChallenge(String duoId, ChallengeModel challenge) async {
     try {
       final docRef = _firestore
@@ -87,7 +81,6 @@ class ChallengeService {
     }
   }
   
-  // Update challenge status
   Future<bool> updateChallengeStatus(
     String duoId,
     String challengeId,
@@ -109,14 +102,12 @@ class ChallengeService {
     }
   }
   
-  // Complete a challenge for a user
   Future<bool> completeChallenge(
     String duoId,
     String challengeId,
     String userId,
   ) async {
     try {
-      // Get the challenge
       final doc = await _firestore
           .collection(AppConstants.collectionChallenges)
           .doc(duoId)
@@ -130,14 +121,11 @@ class ChallengeService {
       
       final challenge = ChallengeModel.fromJson(doc.data()!);
       
-      // Update participants map
       final updatedParticipants = Map<String, bool>.from(challenge.participants);
       updatedParticipants[userId] = true;
       
-      // Check if all participants have completed the challenge
       final allCompleted = updatedParticipants.values.every((completed) => completed);
       
-      // Update the challenge
       await _firestore
           .collection(AppConstants.collectionChallenges)
           .doc(duoId)
@@ -154,7 +142,6 @@ class ChallengeService {
     }
   }
   
-  // Delete a challenge
   Future<bool> deleteChallenge(String duoId, String challengeId) async {
     try {
       await _firestore

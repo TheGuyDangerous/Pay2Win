@@ -26,7 +26,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
     
-    // Fetch data when screen loads
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final dashboardProvider = Provider.of<DashboardProvider>(context, listen: false);
       dashboardProvider.fetchDashboardData();
@@ -76,7 +75,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               )
             : Stack(
                 children: [
-                  // Dot matrix pattern background for entire screen
                   Positioned.fill(
                     child: CustomPaint(
                       painter: DotMatrixPainter(
@@ -88,10 +86,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Header section with profile pictures and date
                       _buildHeader(context),
                       
-                      // Today's Overview Section
                       Padding(
                         padding: const EdgeInsets.all(16),
                         child: Text(
@@ -106,7 +102,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                         ),
                       ),
                       
-                      // Today's spending comparison cards
                       TodayOverviewCard(
                         user1Name: dashboardProvider.user1Name,
                         user2Name: dashboardProvider.user2Name,
@@ -116,7 +111,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                         user2DailyBudget: dashboardProvider.user2DailyBudget,
                       ),
                       
-                      // Period selector and Visualization area
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                         child: Row(
@@ -132,7 +126,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                 color: textColor,
                               ),
                             ),
-                            // Time period dropdown
                             Container(
                               decoration: BoxDecoration(
                                 border: Border.all(color: borderColor.withOpacity(0.5)),
@@ -167,7 +160,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                       setState(() {
                                         _selectedPeriod = value;
                                       });
-                                      // Update visualization data based on selected period
                                       dashboardProvider.updatePeriod(value);
                                     }
                                   },
@@ -178,7 +170,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                         ),
                       ),
                       
-                      // Custom tab bar for different visualizations
                       Container(
                         decoration: BoxDecoration(
                           border: Border(
@@ -212,12 +203,10 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                         ),
                       ),
                       
-                      // Tab views with charts
                       Expanded(
                         child: TabBarView(
                           controller: _tabController,
                           children: [
-                            // Spending patterns chart
                             SingleChildScrollView(
                               physics: const BouncingScrollPhysics(),
                               child: Padding(
@@ -232,7 +221,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                               ),
                             ),
                             
-                            // Savings progress chart
                             SingleChildScrollView(
                               physics: const BouncingScrollPhysics(),
                               child: Padding(
@@ -247,7 +235,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                               ),
                             ),
                             
-                            // Category distribution chart
                             SingleChildScrollView(
                               physics: const BouncingScrollPhysics(),
                               child: Padding(
@@ -260,7 +247,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                   ),
                                   child: Stack(
                                     children: [
-                                      // Dot matrix pattern background
                                       Positioned.fill(
                                         child: CustomPaint(
                                           painter: DotMatrixPainter(
@@ -314,7 +300,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                         ),
                       ),
                       
-                      // Quick action buttons
                       _buildQuickActions(context),
                     ],
                   ),
@@ -342,7 +327,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDarkMode ? AppColors.white : AppColors.black;
     
-    // Get time-based greeting
     final hour = DateTime.now().hour;
     String greeting = 'Hello';
     
@@ -361,7 +345,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Date and greeting
           GestureDetector(
             onTap: () {
               _showLogoutMenu(context, authProvider);
@@ -407,10 +390,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
             ),
           ),
           
-          // Single profile icon
           GestureDetector(
             onTap: () {
-              // Navigate to profile or duo management
               if (currentDuo != null) {
                 Navigator.pushNamed(context, AppConstants.routeDuoManagement);
               } else {
@@ -499,7 +480,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               const SizedBox(height: 24),
               GestureDetector(
                 onTap: () {
-                  Navigator.of(context).pop(); // Close the dialog
+                  Navigator.of(context).pop();
                   Navigator.of(context).pushNamed(AppConstants.routeProfile);
                 },
                 child: Container(
@@ -535,7 +516,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               GestureDetector(
                 onTap: () async {
                   try {
-                    Navigator.of(context).pop(); // Close the dialog
+                    Navigator.of(context).pop();
                     await authProvider.signOut(context);
                     if (context.mounted) {
                       Navigator.of(context).pushNamedAndRemoveUntil(
@@ -586,7 +567,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               const SizedBox(height: 16),
               GestureDetector(
                 onTap: () {
-                  Navigator.of(context).pop(); // Close the dialog
+                  Navigator.of(context).pop();
                 },
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 12),
@@ -702,7 +683,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   }
 }
 
-// Custom painter for dot matrix pattern
 class DotMatrixPainter extends CustomPainter {
   final Color dotColor;
   final double spacing;

@@ -45,12 +45,10 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
       );
     }
     
-    // Get the partner information
     final isUser1 = currentUser.id == currentDuo.user1Id;
     final partnerId = isUser1 ? currentDuo.user2Id : currentDuo.user1Id;
     final partnerName = isUser1 ? currentDuo.user2Name : currentDuo.user1Name;
     
-    // Determine if the duo is complete (has 2 users)
     final isDuoComplete = currentDuo.isComplete;
 
     return Scaffold(
@@ -63,10 +61,8 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
       ),
       body: Stack(
         children: [
-          // Background
           const DotMatrixBackground(),
           
-          // Main Content
           SafeArea(
             child: RefreshIndicator(
               onRefresh: () async {
@@ -89,7 +85,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Duo Connection Visualization
                     _buildDuoConnection(
                       context: context,
                       currentUser: currentUser,
@@ -99,7 +94,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
                     ),
                     const SizedBox(height: 40),
                     
-                    // Duo Information
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -122,20 +116,17 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
                           const Divider(color: AppColors.lightGrey),
                           const SizedBox(height: 8),
                           
-                          // Duo Code
                           _buildInfoRow(
                             label: 'Duo Code', 
                             value: currentDuo.code,
                             copyable: true,
                           ),
                           
-                          // Creation Date
                           _buildInfoRow(
                             label: 'Created On',
                             value: _formatDate(currentDuo.createdAt),
                           ),
                           
-                          // Status
                           _buildInfoRow(
                             label: 'Status',
                             value: isDuoComplete ? 'Active' : 'Waiting for partner',
@@ -146,7 +137,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
                     ),
                     const SizedBox(height: 24),
                     
-                    // Invite Link Section (only shown if duo is not complete)
                     if (!isDuoComplete) ...[
                       const Text(
                         'INVITE YOUR PARTNER',
@@ -170,7 +160,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
                       ),
                       const SizedBox(height: 16),
                       
-                      // Invite Button
                       CustomButton(
                         text: 'SHARE INVITE CODE',
                         icon: Icons.share,
@@ -179,11 +168,9 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
                       const SizedBox(height: 24),
                     ],
                     
-                    // Divider before actions
                     const Divider(color: AppColors.lightGrey),
                     const SizedBox(height: 16),
                     
-                    // Management Actions
                     if (!_confirmingLeave) ...[
                       CustomButton(
                         text: 'LEAVE DUO',
@@ -242,7 +229,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
     );
   }
   
-  // Build the duo connection visualization with user profiles
   Widget _buildDuoConnection({
     required BuildContext context,
     required dynamic currentUser,
@@ -255,14 +241,12 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            // Current User
             _buildUserProfile(
               name: currentUser.displayName,
               imageUrl: currentUser.profilePicture,
               isCurrentUser: true,
             ),
             
-            // VS Text
             Column(
               children: [
                 Container(
@@ -319,10 +303,9 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
               ],
             ),
             
-            // Partner (or empty slot)
             _buildUserProfile(
               name: partnerName,
-              imageUrl: null, // We don't have profile pics yet
+              imageUrl: null,
               isCurrentUser: false,
               isEmpty: !isDuoComplete,
             ),
@@ -332,7 +315,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
     );
   }
   
-  // Build individual user profile display
   Widget _buildUserProfile({
     required String? name,
     required String? imageUrl,
@@ -343,7 +325,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
       children: [
         Stack(
           children: [
-            // Profile avatar
             Container(
               width: 80,
               height: 80,
@@ -389,7 +370,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
                             ),
                     ),
             ),
-            // Edit icon for current user
             if (isCurrentUser && !isEmpty)
               Positioned(
                 right: 0,
@@ -434,7 +414,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
     );
   }
   
-  // Build information row with label and value
   Widget _buildInfoRow({
     required String label,
     required String value,
@@ -479,12 +458,10 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
     );
   }
   
-  // Helper method to format date
   String _formatDate(DateTime date) {
     return '${date.day}/${date.month}/${date.year}';
   }
   
-  // Helper method to copy text to clipboard
   void _copyToClipboard(BuildContext context, String text) {
     Clipboard.setData(ClipboardData(text: text));
     ScaffoldMessenger.of(context).showSnackBar(
@@ -495,7 +472,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
     );
   }
   
-  // Helper method to share invite code
   void _shareInviteCode(BuildContext context, String code) async {
     await Share.share(
       'Join my Pay2Win savings duo! Use code: $code',
@@ -503,7 +479,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
     );
   }
   
-  // Helper method to leave duo
   Future<void> _leaveDuo(BuildContext context, DuoProvider duoProvider) async {
     final scaffoldMessenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
@@ -539,7 +514,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
     }
   }
 
-  // Show bottom sheet for profile picture selection
   void _showProfilePictureOptions() {
     showModalBottomSheet(
       context: context,
@@ -594,7 +568,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
                   _selectImageSource(ImageSource.gallery);
                 },
               ),
-              // Add a Delete option with a red icon for emphasis
               ListTile(
                 leading: const Icon(Icons.delete_outline, color: Colors.red),
                 title: const Text(
@@ -617,7 +590,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
     );
   }
 
-  // Helper method to handle profile image selection
   Future<void> _selectImageSource(ImageSource source) async {
     setState(() {
       _isLoading = true;
@@ -654,39 +626,31 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
       );
       
       if (pickedFile != null) {
-        // Show loading state
         setState(() {
           _isLoading = true;
         });
         
         String? downloadUrl;
         try {
-          // Skip actual upload if using mock data
           if (useMockData) {
-            await Future.delayed(const Duration(seconds: 1)); // Simulate network delay
+            await Future.delayed(const Duration(seconds: 1));
             downloadUrl = 'https://example.com/profile/${DateTime.now().millisecondsSinceEpoch}.jpg';
             debugPrint('Mock profile image upload: $downloadUrl');
           } else {
-            // Upload to Firebase Storage
             final File imageFile = File(pickedFile.path);
             final String fileName = '${DateTime.now().millisecondsSinceEpoch}_${path.basename(pickedFile.path)}';
             final String storagePath = 'profile_images/${_authProvider!.user!.id}/$fileName';
             
-            // Create reference to the file location in Firebase Storage
             final storageRef = FirebaseStorage.instance.ref().child(storagePath);
             
-            // Upload the file
             final uploadTask = storageRef.putFile(imageFile);
             
-            // Wait for upload to complete
             await uploadTask.whenComplete(() =>  debugPrint('Profile image upload complete'));
             
-            // Get download URL
             downloadUrl = await storageRef.getDownloadURL();
             debugPrint('Profile image uploaded: $downloadUrl');
           }
           
-          // Update the user's profile picture
           // ignore: unnecessary_null_comparison
           if (downloadUrl != null) {
             await _authProvider!.updateProfilePicture(downloadUrl);
@@ -695,7 +659,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
           debugPrint('Error uploading profile image: $e');
           _showSnackBar('Failed to upload profile image: ${e.toString()}');
         } finally {
-          // Hide loading state
           if (mounted) {
             setState(() {
               _isLoading = false;
@@ -709,14 +672,12 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
     }
   }
   
-  // Remove profile picture
   Future<void> _removeProfilePicture() async {
     try {
       setState(() {
         _isLoading = true;
       });
       
-      // Pass empty string to indicate profile picture removal
       if (_authProvider != null) {
         await _authProvider!.updateProfilePicture('');
         
@@ -755,7 +716,6 @@ class _DuoManagementScreenState extends State<DuoManagementScreen> {
   }
 }
 
-// Custom button with icon support
 class CustomButton extends StatelessWidget {
   final String text;
   final IconData? icon;
